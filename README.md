@@ -949,7 +949,7 @@ Last month, 30 to 45 minutes a day.
 
 ---
 
-# 🗣️ Arabic sources
+# 📚 Arabic sources
 
 Arabic coverage is strong on the basics and thin on Spark, Airflow and dbt. Use these for the foundations, then the English doors above for the rest.
 
