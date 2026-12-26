@@ -4,6 +4,8 @@ An ordered path from "I know some Python and SQL" to "I can design, build, ship 
 
 Every course, book and playlist below is **free**: no trial that expires, no free chapter that leads to a paywall, no card needed. Every link was opened and checked in **December 2026**. Where a site needs a free account (Kaggle, dbt Learn, Microsoft Learn, AWS Skill Builder), the account is free and asks for no payment details.
 
+The sources come from many places, not just YouTube: freeCodeCamp, Kaggle Learn, Microsoft Learn, Google Skills (formerly Cloud Skills Boost), IBM SkillsBuild, dbt Learn, Astronomer Academy, Confluent Developer, the Linux Foundation, MIT OpenCourseWare, CMU and Berkeley course sites, official docs and tutorials, plus Arabic platforms and playlists. Each stage mixes a structured course, something to practise on, and a reference to keep open.
+
 If a link dies, open an issue here and it gets replaced.
 
 ---
@@ -70,6 +72,7 @@ Source types used below: **course** (structured lessons), **book** (free full te
 |---|---|---|
 | [The Missing Semester of Your CS Education](https://missing.csail.mit.edu/) | course | The best free intro to the shell, scripting, Git and data wrangling. MIT, no signup. |
 | [OverTheWire: Bandit](https://overthewire.org/wargames/bandit/) | practice | 30+ levels of real shell puzzles over SSH. This is how the shell actually sticks. |
+| [Introduction to Linux (LFS101)](https://training.linuxfoundation.org/free-courses/introduction-to-linux/) | course | The Linux Foundation's own free course, listed at $0. A proper syllabus with chapters and quizzes if you prefer structure to puzzles. |
 | [Pro Git](https://git-scm.com/book/en/v2) | book | The official Git book, full text online. Chapters 1 to 3 and 6 cover 95% of daily use. |
 | [Learn Git Branching](https://learngitbranching.js.org/) | practice | Visual, interactive branching and rebasing. Do this before your first merge conflict. |
 | [GitHub Learn](https://learn.github.com/) | course | Short official modules on repos, pull requests, issues and Actions. |
@@ -106,6 +109,9 @@ Source types used below: **course** (structured lessons), **book** (free full te
 | [Kaggle: Pandas](https://www.kaggle.com/learn/pandas) | course | Short, hands-on pandas micro-course with exercises. Free account. |
 | [Kaggle: Data Cleaning](https://www.kaggle.com/learn/data-cleaning) | course | Handling missing values, scaling, parsing dates, character encodings. Exactly the messy part of the job. |
 | [Polars user guide](https://docs.pola.rs/) | reference | The modern fast dataframe library. Worth knowing before you need it on a big file. |
+| [MIT OpenCourseWare 6.100L](https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/) | course | MIT's intro Python course: lecture videos, slides and problem sets, free. Use it when you want the fundamentals taught properly. |
+| [freeCodeCamp: Data Analysis with Python](https://www.freecodecamp.org/learn/data-analysis-with-python/) | course | Free certification track on NumPy and pandas, project-based. Good if you need to be forced to build. |
+| [Berkeley Data 100](https://ds100.org/) | course | Public course site with notebooks on pandas, SQL, data quality and exploratory analysis. The most realistic analyst-grade Python material here. |
 
 **Build.** `pipeline.py`, a command-line script that: fetches JSON from a public API, flattens it, validates required columns and types, rejects bad rows into a `rejects/` file, writes partitioned Parquet, logs each step with timestamps, and exits non-zero on failure. Add 5 `pytest` tests, including one that feeds it a broken row.
 
@@ -135,6 +141,8 @@ Source types used below: **course** (structured lessons), **book** (free full te
 | [PostgreSQL Tutorial](https://www.postgresqltutorial.com/) | course | Structured lessons on PostgreSQL specifically, including indexes and functions. |
 | [PostgreSQL: The Tutorial (official docs)](https://www.postgresql.org/docs/current/tutorial.html) | reference | The official walkthrough. Read it once, refer back forever. |
 | [Use The Index, Luke](https://use-the-index-luke.com/) | book | The best free explanation of how indexes work and why your query is slow. Vendor-neutral. |
+| [CMU 15-445/645: Intro to Database Systems](https://15445.courses.cs.cmu.edu/fall2026/) | course | The best free database course anywhere: storage, indexes, query execution, transactions. Slides and homeworks are public. |
+| [CMU 15-445 lecture videos](https://www.youtube.com/playlist?list=PLSE8ODhjZXjYMAgsGH-GtY5rJYZ6zjsd5) | video | The same course, recorded. Watch the indexing and query planning lectures to understand why a query is slow. |
 | [Select Star SQL](https://selectstarsql.com/) | book | Free interactive book that teaches SQL through one real dataset, including window functions. |
 | [The SQL Murder Mystery](https://mystery.knightlab.com/) | practice | A detective game you solve with SQL. Good for joins and subqueries under pressure. |
 | [Kaggle: Intro to SQL](https://www.kaggle.com/learn/intro-to-sql) | course | BigQuery-based, with in-browser exercises. Free account. |
@@ -304,6 +312,8 @@ Source types used below: **course** (structured lessons), **book** (free full te
 |---|---|---|
 | [Data Engineering Zoomcamp: Warehouses and Lakehouses (2026 archive)](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/03-data-warehouse) | course | Free module on warehouse internals and BigQuery, with homework. |
 | [Try BigQuery using the sandbox](https://cloud.google.com/bigquery/docs/sandbox) | reference | How to query BigQuery for free with no billing account and no card. |
+| [Google Skills: Introduction to Data Engineering on Google Cloud](https://www.skills.google/course_templates/1157) | course | Free course content on how a data platform fits together on GCP. The hands-on labs are the only paid part; skip them and redo the work in the BigQuery sandbox. |
+| [Microsoft Learn: Implement a Lakehouse with Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/implement-lakehouse-microsoft-fabric/) | course | Free path on the lakehouse model with OneLake, notebooks and pipelines. Useful vocabulary even if you never touch Fabric. |
 | [dbt Learn](https://learn.getdbt.com/) | course | The official free course catalogue. Start with dbt Fundamentals. |
 | [dbt Fundamentals](https://learn.getdbt.com/courses/dbt-fundamentals) | course | The core course: models, tests, docs, sources, deployment. Free with an account. |
 | [dbt docs: Add data tests to your DAG](https://docs.getdbt.com/docs/build/tests) | reference | The tests you will actually write, with examples. |
@@ -439,6 +449,7 @@ These are the Arabic materials worth your time. All free. Coverage is strongest 
 | [Hesham Asem](https://www.youtube.com/c/HeshamAsem) | قناة عربية قوية في علم البيانات والبايثون والمكتبات التحليلية. | video |
 | [Ahmed Sami: Spark tutorial](https://github.com/ahmedsami76/spark) | نوتبوكس وأكواد كورس Spark بالعربي على يوتيوب. | reference |
 | [موسوعة حسوب](https://wiki.hsoub.com/) | مرجع عربي مجاني للبرمجة وقواعد البيانات ولينكس. | reference |
+| [إدراك](https://www.edraak.org/) | منصة عربية مجانية بدورات في البيانات والبرمجة وإدارة المشاريع، بشهادات إتمام. | course |
 
 ---
 
@@ -452,6 +463,9 @@ These are the Arabic materials worth your time. All free. Coverage is strongest 
 | [roadmap.sh: Data Engineer](https://roadmap.sh/data-engineer) | A visual map of the field. Use it to see what you have not touched yet. |
 | [Data Engineering Cookbook](https://github.com/andkret/Cookbook) | Free, opinionated overview of the whole landscape. |
 | [awesome-data-engineering](https://github.com/igorbarinov/awesome-data-engineering) | A large curated link list. Good for finding tools, not for learning order. |
+| [IBM SkillsBuild university catalog](https://skillsbuild.org/learning-catalog/university-catalog) | Free IBM courses and digital credentials for students, no cost and no card. Good for the data and AI fundamentals around the job. |
+| [Google Skills](https://www.skills.google/) | Google's free course catalogue. Courses are free to study; labs cost credits, so use one only when a course genuinely needs it. |
+| [MIT OpenCourseWare](https://ocw.mit.edu/search/?q=data) | Free MIT course materials. Search here when you want depth on one topic. |
 | [DataTalksClub on YouTube](https://www.youtube.com/@DataTalksClub) | Free workshops, including the Zoomcamp lectures. |
 
 ---
@@ -462,6 +476,7 @@ These are the Arabic materials worth your time. All free. Coverage is strongest 
 - Every entry is free to study. Where a site requires an account (Kaggle, dbt Learn, Astronomer Academy, Microsoft Learn, AWS Skill Builder, Confluent, m3aarf), the account is free and no payment details are needed. Paid tiers exist on some of these sites; nothing here points at them.
 - Playlists on YouTube can be reordered or made private by their owners. If one breaks, open an issue.
 - Nothing here needs a paid certificate. Certificates are optional everywhere, and none of the paths above depend on one.
+- Coursera and edX are not used here on purpose: free access there depends on audit availability, which differs per course and changes without notice. Everything above can be studied end to end without them.
 
 ## Contributing
 
