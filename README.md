@@ -1,483 +1,1002 @@
-# Data Engineering Roadmap (Free, Verified, In Order)
+<div align="center">
 
-An ordered path from "I know some Python and SQL" to "I can design, build, ship and run a data platform".
+# 🧭 Data Engineering Roadmap
 
-Every course, book and playlist below is **free**: no trial that expires, no free chapter that leads to a paywall, no card needed. Every link was opened and checked in **December 2026**. Where a site needs a free account (Kaggle, dbt Learn, Microsoft Learn, AWS Skill Builder), the account is free and asks for no payment details.
+**Free. Verified. In order.**
 
-The sources come from many places, not just YouTube: freeCodeCamp, Kaggle Learn, Microsoft Learn, Google Skills (formerly Cloud Skills Boost), IBM SkillsBuild, dbt Learn, Astronomer Academy, Confluent Developer, the Linux Foundation, MIT OpenCourseWare, CMU and Berkeley course sites, official docs and tutorials, plus Arabic platforms and playlists. Each stage mixes a structured course, something to practise on, and a reference to keep open.
+Every topic has more than one explanation. If one does not click, open the next.
 
-If a link dies, open an issue here and it gets replaced.
+![cost](https://img.shields.io/badge/cost-100%25_free-2ea44f?style=flat-square)
+![links](https://img.shields.io/badge/links-111_checked-1f6feb?style=flat-square)
+![parts](https://img.shields.io/badge/parts-12-8957e5?style=flat-square)
+![language](https://img.shields.io/badge/language-English_%2B_Arabic-d29922?style=flat-square)
 
----
-
-## How to use this roadmap
-
-- **12 stages, then projects, then interview prep.** Each stage follows the same shape: *why it matters → what to learn → free sources → what to build → how you know you are done.*
-- **70% building, 30% watching.** A stage is finished when the thing you built runs, not when the playlist ends.
-- **Do not skip SQL or modeling.** Tools (Airflow, Spark, dbt) change every few years. SQL, data modeling and Python do not. Most interviews are still SQL plus modeling plus "explain your pipeline".
-- **One course per topic is enough.** Every stage lists several free options so you can pick the teaching style you like, not so you can watch all of them.
-- **Time estimate:** 6 to 9 months at 8 to 10 hours a week. Stages 1 and 2 go faster if you already code.
-- **Already built a pipeline?** Skim stages 1 and 2, then use the *Done when* checklist of stages 6, 7 and 8 to find the gaps you skipped (internals, idempotency, failure handling) instead of redoing the tutorials.
-
-### The path
-
-```mermaid
-flowchart TD
-    S1["1. Shell, Linux, Git"] --> S2["2. Python for data work"]
-    S2 --> S3["3. SQL at a professional level"]
-    S3 --> S4["4. Data modeling"]
-    S4 --> S5["5. Files, formats, storage layout"]
-    S5 --> S6["6. Batch processing with Spark"]
-    S6 --> S7["7. Orchestration with Airflow"]
-    S7 --> S8["8. Streaming with Kafka"]
-    S4 --> S9["9. Warehouse, lakehouse, dbt"]
-    S8 --> S9
-    S9 --> S10["10. Containers, cloud, IaC"]
-    S10 --> S11["11. Quality, security, cost"]
-    S11 --> S12["12. Capstone projects"]
-    S12 --> S13["Interview prep"]
-```
-
-| # | Stage | Weeks | Can you skip it? |
-|---|-------|-------|------------------|
-| 1 | Shell, Linux, Git | 1 to 2 | Skim if you live in a terminal |
-| 2 | Python for data work | 3 | Skim if you write Python daily |
-| 3 | SQL at a professional level | 4 | Never |
-| 4 | Data modeling | 2 to 3 | Never |
-| 5 | Files, formats, storage layout | 1 to 2 | Never |
-| 6 | Batch processing with Spark | 4 | Skim if you have shipped a Spark job, but read the internals part |
-| 7 | Orchestration with Airflow | 3 | Skim if you wrote DAGs yourself, not if a teammate did |
-| 8 | Streaming with Kafka | 3 | Skim if you ran a real consumer group |
-| 9 | Warehouse, lakehouse, dbt | 4 | Never |
-| 10 | Containers, cloud, IaC | 3 to 4 | Never |
-| 11 | Quality, security, cost | 2 to 3 | Never |
-| 12 | Capstone projects | 4 to 6 | Never |
-
-Source types used below: **course** (structured lessons), **book** (free full text), **video** (free YouTube course), **practice** (exercises, no lessons), **reference** (docs you keep open).
+</div>
 
 ---
 
-## Stage 1: Shell, Linux and Git (1 to 2 weeks)
+## 📑 Contents
 
-**Why it matters.** Every pipeline you run, you run from a terminal. Every change you ship, you ship through Git. A data engineer who is slow in the shell loses hours a week, and "I only work in notebooks" is a red flag in interviews.
+| # | Part | Time |
+|:--|:--|:--|
+| 1 | [Terminal and Git](#-part-1-terminal-and-git) | 1 to 2 weeks |
+| 2 | [Python](#-part-2-python) | 3 weeks |
+| 3 | [SQL](#-part-3-sql) | 4 weeks |
+| 4 | [Data modeling](#-part-4-data-modeling) | 2 to 3 weeks |
+| 5 | [Files and storage](#-part-5-files-and-storage) | 1 to 2 weeks |
+| 6 | [Spark](#-part-6-spark) | 4 weeks |
+| 7 | [Airflow](#-part-7-airflow) | 3 weeks |
+| 8 | [Kafka](#-part-8-kafka) | 3 weeks |
+| 9 | [Warehouse and dbt](#-part-9-warehouse-and-dbt) | 4 weeks |
+| 10 | [Docker, cloud, Terraform](#-part-10-docker-cloud-and-terraform) | 3 to 4 weeks |
+| 11 | [Quality, security, cost](#-part-11-quality-security-and-cost) | 2 to 3 weeks |
+| 12 | [Projects](#-part-12-projects) | 4 to 6 weeks |
+| ➕ | [Interview practice](#-interview-practice) | last month |
+| 🇪🇬 | [Arabic sources](#-arabic-sources) | any time |
 
-**What to learn**
-- Files, permissions, processes, environment variables, `ssh`, `cron`
-- Pipes, redirection, `grep`, `sed`, `awk`, `find`, `xargs`
-- Bash scripting: arguments, exit codes, `set -e`, logging
-- Git: commits, branches, merge vs rebase, conflicts, `.gitignore`, tags
-- Pull requests, code review, and what a clean commit history looks like
+## 🚦 How to use this
 
-| Source | Type | What it gives you |
-|---|---|---|
-| [The Missing Semester of Your CS Education](https://missing.csail.mit.edu/) | course | The best free intro to the shell, scripting, Git and data wrangling. MIT, no signup. |
-| [OverTheWire: Bandit](https://overthewire.org/wargames/bandit/) | practice | 30+ levels of real shell puzzles over SSH. This is how the shell actually sticks. |
-| [Introduction to Linux (LFS101)](https://training.linuxfoundation.org/free-courses/introduction-to-linux/) | course | The Linux Foundation's own free course, listed at $0. A proper syllabus with chapters and quizzes if you prefer structure to puzzles. |
-| [Pro Git](https://git-scm.com/book/en/v2) | book | The official Git book, full text online. Chapters 1 to 3 and 6 cover 95% of daily use. |
-| [Learn Git Branching](https://learngitbranching.js.org/) | practice | Visual, interactive branching and rebasing. Do this before your first merge conflict. |
-| [GitHub Learn](https://learn.github.com/) | course | Short official modules on repos, pull requests, issues and Actions. |
-| [GitHub Actions documentation](https://docs.github.com/en/actions) | reference | You will need it in stage 10. Read the "understanding GitHub Actions" pages now. |
+1. Start at Part 1. Do not jump to Spark.
+2. Open one topic. Pick any explanation in its table. They all teach the same thing.
+3. Do the **Build this** box at the end of the part. That is where it sticks.
+4. Move to the next part.
 
-**Build.** A repo called `data-scripts` with: a bash script that downloads a public CSV, checks it is not empty, and appends a line to a log file; a `cron` entry that runs it daily; at least 10 commits across 2 branches and one pull request you review and merge yourself.
+## 🔑 What the icons mean
 
-**Done when.** You can find and kill a process, grep a 2 GB log without loading it in an editor, write a script that fails loudly instead of silently, and explain the difference between merge and rebase to someone else.
+| Icon | Meaning |
+|:--|:--|
+| ▶️ | Video you can watch |
+| ⌨️ | Practice, you do it in the browser |
+| 📖 | Written tutorial or book |
+| 🎓 | Course, structured lessons |
+| 🇪🇬 | Explained in Arabic |
 
----
-
-## Stage 2: Python for data work (3 weeks)
-
-**Why it matters.** Python is the glue: APIs, file handling, validation, orchestration glue, testing. Data engineering Python is not computer-science Python. The job is reading messy files, calling APIs, failing loudly, and being re-runnable.
-
-**What to learn**
-- Virtual environments and dependency pinning (`venv`, `pip`, `uv`), project layout
-- `pathlib`, `csv`, `json`, `datetime` with timezones, `requests` with retries and timeouts
-- Type hints, dataclasses, exceptions, logging (not `print`)
-- Testing with `pytest`, including a test for a bad row in your input
-- `pandas` and `polars` basics: read, select, group, join, write parquet
-- Reading and writing Parquet, and why it beats CSV
-
-| Source | Type | What it gives you |
-|---|---|---|
-| [Python for Everybody (PY4E)](https://www.py4e.com/) | course | Full free course plus free book and exercises. Best starting point if Python is still shaky. |
-| [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) | course | Harvard's CS50P, free with problem sets. Stronger on rigor than most paid intros. |
-| [Automate the Boring Stuff with Python](https://automatetheboringstuff.com/) | book | Free full text. Excellent for files, spreadsheets, regex and scripting. |
-| [The Python Tutorial (official)](https://docs.python.org/3/tutorial/) | reference | The language reference you will keep coming back to. |
-| [Learn Python - Full Course for Beginners](https://www.youtube.com/watch?v=rfscVS0vtbw) | video | freeCodeCamp, 4.5 hours. A single-sitting overview if you prefer video. |
-| [Exercism Python track](https://exercism.org/tracks/python) | practice | 140+ exercises with mentor feedback, free. |
-| [Python for Data Analysis, 3rd edition](https://wesmckinney.com/book/) | book | Wes McKinney (pandas author), free online. The pandas reference that is actually readable. |
-| [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html) | reference | The one-page pandas cheat sheet to keep open. |
-| [Kaggle: Pandas](https://www.kaggle.com/learn/pandas) | course | Short, hands-on pandas micro-course with exercises. Free account. |
-| [Kaggle: Data Cleaning](https://www.kaggle.com/learn/data-cleaning) | course | Handling missing values, scaling, parsing dates, character encodings. Exactly the messy part of the job. |
-| [Polars user guide](https://docs.pola.rs/) | reference | The modern fast dataframe library. Worth knowing before you need it on a big file. |
-| [MIT OpenCourseWare 6.100L](https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/) | course | MIT's intro Python course: lecture videos, slides and problem sets, free. Use it when you want the fundamentals taught properly. |
-| [freeCodeCamp: Data Analysis with Python](https://www.freecodecamp.org/learn/data-analysis-with-python/) | course | Free certification track on NumPy and pandas, project-based. Good if you need to be forced to build. |
-| [Berkeley Data 100](https://ds100.org/) | course | Public course site with notebooks on pandas, SQL, data quality and exploratory analysis. The most realistic analyst-grade Python material here. |
-
-**Build.** `pipeline.py`, a command-line script that: fetches JSON from a public API, flattens it, validates required columns and types, rejects bad rows into a `rejects/` file, writes partitioned Parquet, logs each step with timestamps, and exits non-zero on failure. Add 5 `pytest` tests, including one that feeds it a broken row.
-
-**Done when.** Someone else can clone the repo, run one command, and get the same output; and when the API is down your script says so clearly instead of writing an empty file.
+Every list goes from easiest to deepest. Two to four per topic.
 
 ---
 
-## Stage 3: SQL at a professional level (4 weeks)
+# 🖥️ Part 1: Terminal and Git
 
-**Why it matters.** SQL is the most used and most tested data engineering skill. Interview loops are SQL-heavy, and the difference between a query that finishes in 2 seconds and one that takes 20 minutes is usually understanding, not hardware.
+You cannot run a pipeline by clicking. **1 to 2 weeks.**
 
-**What to learn**
-- `JOIN` types including self joins, anti joins, `LEFT JOIN ... WHERE IS NULL` tricks
-- Aggregation, `GROUP BY`, `HAVING`, `FILTER`, conditional aggregation
-- Window functions: `ROW_NUMBER`, `RANK`, `LAG`/`LEAD`, running totals, `PARTITION BY`
-- CTEs and readable query structure; recursive CTEs at a basic level
-- `NULL` semantics, `COALESCE`, three-valued logic traps
-- Indexes, `EXPLAIN`/`EXPLAIN ANALYZE`, why a sequential scan happens
-- Transactions, isolation levels, `UPSERT`/`MERGE`
-- Date and time handling, timezones, deduplication patterns
+`In this part:` [Move around](#11--move-around-the-terminal) · [Files and permissions](#12--files-permissions-and-processes) · [Pipes](#13--pipes-and-text-tools) · [Bash scripts](#14--bash-scripts-that-fail-loudly) · [Git basics](#15--git-commits-and-branches) · [Merge](#16--merge-rebase-and-conflicts) · [Pull requests](#17--pull-requests)
 
-| Source | Type | What it gives you |
-|---|---|---|
-| [SQLBolt](https://sqlbolt.com/) | practice | 18 interactive lessons in the browser. The fastest honest start. |
-| [SQLZoo](https://sqlzoo.net/) | practice | Classic interactive tutorial with harder exercises, including window functions. |
-| [SQL Tutorial (ThoughtSpot, formerly Mode)](https://mode.com/sql-tutorial) | course | Analyst-grade tutorial: joins, windows, `EXPLAIN`, performance. Free, no signup. |
-| [PostgreSQL Tutorial](https://www.postgresqltutorial.com/) | course | Structured lessons on PostgreSQL specifically, including indexes and functions. |
-| [PostgreSQL: The Tutorial (official docs)](https://www.postgresql.org/docs/current/tutorial.html) | reference | The official walkthrough. Read it once, refer back forever. |
-| [Use The Index, Luke](https://use-the-index-luke.com/) | book | The best free explanation of how indexes work and why your query is slow. Vendor-neutral. |
-| [CMU 15-445/645: Intro to Database Systems](https://15445.courses.cs.cmu.edu/fall2026/) | course | The best free database course anywhere: storage, indexes, query execution, transactions. Slides and homeworks are public. |
-| [CMU 15-445 lecture videos](https://www.youtube.com/playlist?list=PLSE8ODhjZXjYMAgsGH-GtY5rJYZ6zjsd5) | video | The same course, recorded. Watch the indexing and query planning lectures to understand why a query is slow. |
-| [Select Star SQL](https://selectstarsql.com/) | book | Free interactive book that teaches SQL through one real dataset, including window functions. |
-| [The SQL Murder Mystery](https://mystery.knightlab.com/) | practice | A detective game you solve with SQL. Good for joins and subqueries under pressure. |
-| [Kaggle: Intro to SQL](https://www.kaggle.com/learn/intro-to-sql) | course | BigQuery-based, with in-browser exercises. Free account. |
-| [Kaggle: Advanced SQL](https://www.kaggle.com/learn/advanced-sql) | course | Joins, nested queries, window functions on BigQuery. |
-| [SQL Tutorial - Full Database Course for Beginners](https://www.youtube.com/watch?v=HXV3zeQKqGY) | video | freeCodeCamp, 4 hours, from installation to joins and normalisation. |
-| [DataLemur SQL Tutorial](https://datalemur.com/sql-tutorial) | course | Interview-oriented SQL lessons with free practice questions. |
+### 1.1 🧭 Move around the terminal
 
-**Build.** Load a public dataset (2 or more tables, 100k+ rows) into PostgreSQL. Write 25 saved queries: 8 with joins, 5 with window functions, 3 with CTEs, 3 dedup queries, 2 with `UPSERT`. Then take one slow query, run `EXPLAIN ANALYZE`, add an index, and commit both plans as proof of what changed.
+Where you are, what is there, how to go up and in.
 
-**Done when.** You can read a query plan and point at the slow step, and you can write a "top N per group" query from memory.
+| | Resource | How it teaches |
+|:--|:--|:--|
+| ▶️ | [The Missing Semester](https://missing.csail.mit.edu/) | Video lectures with notes. The first two cover this and nothing else. |
+| ⌨️ | [OverTheWire: Bandit](https://overthewire.org/wargames/bandit/) | 30 levels over SSH. You learn `cd` and `ls` by using them. |
+| 🇪🇬 | [الزيرو: Command Line](https://elzero.org/courses/command-line/) | Arabic video. 27 short lessons with homework. |
 
----
+### 1.2 🗂️ Files, permissions and processes
 
-## Stage 4: Data modeling (2 to 3 weeks)
+Who can read a file, what is running, how to stop it.
 
-**Why it matters.** This is the line between someone who moves files and a data engineer. Every pipeline is a model of somebody's business: orders, visits, sessions, payments. Get the grain wrong and every dashboard built on top is wrong.
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 🎓 | [Introduction to Linux (LFS101)](https://training.linuxfoundation.org/free-courses/introduction-to-linux/) | The Linux Foundation's own free course. Chapters and quizzes. |
+| ▶️ | [The Missing Semester](https://missing.csail.mit.edu/) | The lecture on processes and job control. |
+| 🇪🇬 | [Muhammed Essa: Red Hat Linux](https://www.m3aarf.com/certificate/27287/Red-hat-enterprise-linux-video) | Arabic video. Practical system administration. |
 
-**What to learn**
-- Entities, relationships, keys (natural vs surrogate), constraints
-- Normalisation: 1NF to 3NF, and when denormalising is the right call
-- OLTP vs OLAP: row stores vs column stores, why analytics wants a different shape
-- Dimensional modeling: fact tables, dimension tables, grain, additive vs non-additive measures
-- Slowly changing dimensions (type 1 and type 2), bridge tables, degenerate dimensions
-- Naming conventions, documentation, and a data dictionary
-- Where data vault and wide tables fit, at a concept level
+### 1.3 🔀 Pipes and text tools
 
-| Source | Type | What it gives you |
-|---|---|---|
-| [Kimball: Dimensional Modeling Techniques](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/) | reference | The original technique list, free from the Kimball Group. Read the fact table and SCD entries twice. |
-| [The Analytics Setup Guidebook (Holistics)](https://www.holistics.io/books/setup-analytics/) | book | Free full book on modeling analytics data properly, from raw tables to a served model. |
-| [dbt: What is dbt?](https://docs.getdbt.com/docs/introduction) | reference | Explains the staging to marts layering you will use from stage 9 onwards. |
-| [Start Data Engineering](https://www.startdataengineering.com/) | reference | Practical articles on pipeline design, incremental loads and modeling decisions. Free. |
+`grep`, `sed`, `awk`, and why `|` is the whole trick.
 
-**Build.** Pick a domain you know (clinic visits, an online shop, a university). Produce: an ER diagram; DDL for a normalised schema in PostgreSQL; a star schema (2 fact tables, 4 dimensions, SCD type 2 on one dimension); load scripts; and 5 analytical queries that answer business questions the model is supposed to support.
+| | Resource | How it teaches |
+|:--|:--|:--|
+| ▶️ | [The Missing Semester](https://missing.csail.mit.edu/) | The data wrangling lecture builds these one by one. |
+| ⌨️ | [OverTheWire: Bandit](https://overthewire.org/wargames/bandit/) | Half the levels are pipes and redirection. |
+| 🎓 | [Introduction to Linux (LFS101)](https://training.linuxfoundation.org/free-courses/introduction-to-linux/) | Text processing chapter. |
 
-**Done when.** You can state the grain of every fact table in one sentence, and explain to a non-technical person why the same sale appears once in the fact table but three rows in the dimension history.
+### 1.4 📜 Bash scripts that fail loudly
 
----
+Arguments, exit codes, `set -e`, logging.
 
-## Stage 5: Files, formats and storage layout (1 to 2 weeks)
+| | Resource | How it teaches |
+|:--|:--|:--|
+| ▶️ | [The Missing Semester](https://missing.csail.mit.edu/) | Scripting lecture, short and practical. |
+| 🎓 | [Introduction to Linux (LFS101)](https://training.linuxfoundation.org/free-courses/introduction-to-linux/) | Shell scripting chapter. |
+| 🇪🇬 | [الزيرو: Command Line](https://elzero.org/courses/command-line/) | Arabic video. The scripting lessons at the end. |
 
-**Why it matters.** Half of production data problems are file problems: too many small files, the wrong format, a schema change nobody noticed, a partition key that kills pruning. This stage is cheap to learn and pays back every week.
+### 1.5 🌱 Git: commits and branches
 
-**What to learn**
-- CSV vs JSON vs JSONL vs Avro vs Parquet vs ORC: when each one is the right answer
-- Row-oriented vs columnar storage, compression, encoding, predicate pushdown
-- Schema evolution: adding, renaming and dropping columns safely
-- Partitioning strategy, file sizing (the small-files problem), compaction
-- Bronze/silver/gold (raw/clean/serving) zones in a lake
-- Table formats at concept level: Delta Lake, Apache Iceberg, Hudi, and why they exist
-- Query engines over files: DuckDB locally, Trino/Athena in the cloud
+Saving work and keeping versions.
 
-| Source | Type | What it gives you |
-|---|---|---|
-| [Apache Parquet documentation](https://parquet.apache.org/docs/) | reference | What the format actually stores, and why column pruning works. |
-| [DuckDB documentation](https://duckdb.org/docs/) | reference | Query Parquet and CSV files directly on your laptop. The cheapest way to feel columnar storage. |
-| [Apache Iceberg documentation](https://iceberg.apache.org/docs/latest/) | reference | The open table format you will meet in lakehouses. Read the concepts pages, not the whole spec. |
-| [Delta Lake documentation](https://docs.delta.io/) | reference | The other table format you will meet. Compare its guarantees with Iceberg's. |
-| [Spark: Quick Start](https://spark.apache.org/docs/latest/quick-start.html) | reference | Shows reading and writing Parquet and partitioned datasets, which is how this stage connects to stage 6. |
-| [Data Engineering Zoomcamp: Batch module (2026 archive)](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/06-batch) | course | Free module that reads CSV, writes Parquet and partitions output for real. |
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [GitHub: Hello World](https://docs.github.com/en/get-started/start-your-journey/hello-world) | 15 minutes. Your first repo and commit. |
+| 📖 | [Pro Git, chapters 1 to 3](https://git-scm.com/book/en/v2) | The official book, free online. |
+| ⌨️ | [Learn Git Branching](https://learngitbranching.js.org/) | You move branches on screen and watch what happens. |
+| 🇪🇬 | [الزيرو: Git & GitHub](https://elzero.org/courses/git-and-github/) | Arabic video. 20 lessons from the first commit. |
 
-**Build.** Take one 1M-row CSV. Write it five ways: plain CSV, JSONL, Parquet unpartitioned, Parquet partitioned by month, Parquet partitioned by month with a bad partition key. Time a filtered query on each with DuckDB and write down the numbers. Then take a Parquet dataset with 500 tiny files and compact it into 5.
+### 1.6 ⚔️ Merge, rebase and conflicts
 
-**Done when.** You can predict, before running anything, which of two layouts will be faster and say why.
+What to do when two changes touch the same line.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| ⌨️ | [Learn Git Branching](https://learngitbranching.js.org/) | The merge and rebase levels. Fastest way to get it. |
+| 📖 | [Pro Git, chapter 3](https://git-scm.com/book/en/v2) | Branching and merging, with diagrams. |
+| 🇪🇬 | [منصة المدرسة: Git و GitHub](https://almdrasa.com/tracks/programming-foundations/courses/git-github/) | Arabic course. Short and ordered. |
+
+### 1.7 🤝 Pull requests
+
+Working with other people without breaking main.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 🎓 | [GitHub Learn](https://learn.github.com/) | Short official modules on pull requests and review. |
+| 📖 | [GitHub: Hello World](https://docs.github.com/en/get-started/start-your-journey/hello-world) | Includes the pull request flow. |
+| 🇪🇬 | [الزيرو: Git & GitHub](https://elzero.org/courses/git-and-github/) | Arabic video. The pull request lessons. |
+
+> **🔨 Build this:** a repo with a bash script that downloads a CSV, checks it is not empty, and appends to a log. Run it from `cron`. Make 10 commits on 2 branches and merge one pull request yourself.
+>
+> **✅ Done when:** you can grep a huge log without opening it in an editor, and fix a merge conflict without panicking.
 
 ---
 
-## Stage 6: Batch processing with Spark (4 weeks)
+# 🐍 Part 2: Python
 
-**Why it matters.** At some size, pandas stops working and single-machine scripts stop finishing. Spark is still the default engine for large batch work, and it is the tool most often asked about in data engineering interviews after SQL.
+Python for data work is reading messy files and failing loudly, not writing algorithms. **3 weeks.**
 
-**What to learn**
-- Driver, executors, cluster modes; what runs where
-- Lazy evaluation, transformations vs actions, the DAG
-- Partitions and shuffles: which operations trigger one and why that is the cost
-- Joins: broadcast vs sort-merge, and when to force a broadcast
-- Caching and persistence, when it hurts
-- Reading and writing Parquet, partitioning on write, coalesce vs repartition
-- The Spark UI: stages, tasks, spill, skew
-- UDFs and why built-in functions are better; when a UDF is unavoidable
-- Basic optimisation checklist: filter early, select fewer columns, fix skew, tune partitions
+`In this part:` [First steps](#21--first-steps-in-python) · [Files and paths](#22--files-and-paths) · [APIs and JSON](#23--apis-and-json) · [Errors and logging](#24--errors-and-logging) · [Tests](#25--tests) · [pandas](#26--pandas) · [Parquet and Polars](#27--parquet-and-polars)
 
-| Source | Type | What it gives you |
-|---|---|---|
-| [PySpark: Getting Started](https://spark.apache.org/docs/latest/api/python/getting_started/index.html) | reference | Official install and first-steps guide. Use the local mode instructions. |
-| [Spark: Quick Start](https://spark.apache.org/docs/latest/quick-start.html) | reference | The official walkthrough of DataFrames, SQL and caching. |
-| [SparkByExamples](https://sparkbyexamples.com/) | reference | Hundreds of worked PySpark snippets: joins, windows, partitioning, tuning. Ugly site, excellent content. |
-| [PySpark Tutorial (full course)](https://www.youtube.com/watch?v=_C8kWso4ne4) | video | A long hands-on PySpark walkthrough. Good for the first two weeks. |
-| [Data Engineering Zoomcamp: Batch module (2026 archive)](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/06-batch) | course | Free module with videos, code and homework: Spark reading CSV, writing Parquet, running in a container. |
+### 2.1 🐣 First steps in Python
 
-**Build.** A PySpark job that: reads two datasets (100k+ rows total), cleans and types them, joins them, aggregates to a gold table, writes partitioned Parquet, and prints the row counts per partition. Then read the Spark UI for that run and write a short `NOTES.md`: where the shuffle happened, how many tasks, and what you changed to make it faster.
+Variables, loops, functions, lists and dicts.
 
-**Done when.** You can look at a job and say which line causes a shuffle, and you have made one job measurably faster and can prove it.
+| | Resource | How it teaches |
+|:--|:--|:--|
+| ▶️ | [Learn Python, full course](https://www.youtube.com/watch?v=rfscVS0vtbw) | freeCodeCamp, 4.5 hours, one sitting. |
+| 📖 | [Python for Everybody](https://www.py4e.com/) | Free book, videos and exercises. The gentlest path. |
+| 🎓 | [CS50P](https://cs50.harvard.edu/python/) | Harvard, with problem sets that make you think. |
+| 🇪🇬 | [الزيرو: Python](https://elzero.org/courses/python/) | Arabic video. 152 lessons from zero. |
 
----
+### 2.2 📁 Files and paths
 
-## Stage 7: Orchestration with Airflow (3 weeks)
+Reading and writing files without breaking on Windows paths.
 
-**Why it matters.** Pipelines that run once are scripts. Pipelines that run every night, retry when an API fails, backfill three months, and tell someone when they break, are data engineering. Airflow is the most common answer, and writing DAGs yourself is a common interview ask.
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Automate the Boring Stuff](https://automatetheboringstuff.com/) | The files and paths chapters. Very practical. |
+| 📖 | [The Python Tutorial](https://docs.python.org/3/tutorial/) | Input and output, files section. |
+| ▶️ | [Corey Schafer](https://www.youtube.com/c/Coreyms) | The file objects and `pathlib` videos. |
+| 🇪🇬 | [الزيرو: Python](https://elzero.org/courses/python/) | Arabic video. Files chapter. |
 
-**What to learn**
-- DAGs, tasks, dependencies, schedules, catchup and backfills
-- TaskFlow API vs operators; passing small data with XComs and why not to pass big data
-- Idempotency: the same run twice must produce the same result
-- Connections, variables, secrets; separating config from code
-- Retries, timeouts, SLAs, alerting on failure
-- Sensors and deferrable operators; avoiding a sensor that burns a worker slot
-- Testing DAGs (import test, DAG integrity test) and local development with the Astro CLI or Docker
-- When a different orchestrator (Dagster, Prefect) fits better, at concept level
+### 2.3 🌐 APIs and JSON
 
-| Source | Type | What it gives you |
-|---|---|---|
-| [Airflow: Tutorial](https://airflow.apache.org/docs/apache-airflow/stable/tutorial/) | course | The official hands-on tutorial. Write and run your first DAG from it. |
-| [Airflow: Core Concepts](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/) | reference | The mental model: DAGs, operators, scheduling, executors. Read it before you debug anything. |
-| [Astronomer Academy](https://academy.astronomer.io/) | course | Free Airflow courses, including the fundamentals track used to prepare for the Astronomer certification. Free account, no card. |
-| [Data with Marc (Marc Lamberti)](https://www.youtube.com/c/MarcLamberti) | video | The clearest free Airflow tutorials on YouTube, by Airflow's best-known instructor. |
-| [Data Engineering Zoomcamp: Workflow Orchestration (2026 archive)](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/02-workflow-orchestration) | course | Free module that puts Airflow around a real pipeline, including a backfill exercise. |
+Pulling data from a website and turning it into rows.
 
-**Build.** A DAG with at least 4 tasks that runs your stage 6 job end to end: extract, transform, load, and a data-quality check that fails the run if the row count drops by more than 20%. Make it idempotent (re-running a date replaces that date's output), set 2 retries, and backfill one week of dates. Add a `README.md` with the DAG graph.
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Requests: quickstart](https://requests.readthedocs.io/en/latest/user/quickstart/) | One page. Enough to fetch anything. |
+| 📖 | [Python `json` docs](https://docs.python.org/3/library/json.html) | Loading and dumping, with examples. |
+| 📖 | [Automate the Boring Stuff](https://automatetheboringstuff.com/) | The web and JSON chapters. |
+| 🎓 | [freeCodeCamp: Data Analysis with Python](https://www.freecodecamp.org/learn/data-analysis-with-python/) | Project-based. You build with real data. |
 
-**Done when.** You can explain what happens when task 3 fails at 2am, and you have actually re-run a failed date without duplicating data.
+### 2.4 🧯 Errors and logging
 
----
+Why your script died, and how to see it next time.
 
-## Stage 8: Streaming with Kafka (3 weeks)
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Automate the Boring Stuff](https://automatetheboringstuff.com/) | The exceptions chapter. |
+| ▶️ | [Corey Schafer](https://www.youtube.com/c/Coreyms) | The logging video. The one people actually copy from. |
+| 📖 | [The Python Tutorial](https://docs.python.org/3/tutorial/) | Errors and exceptions chapter. |
 
-**Why it matters.** Batch answers "what happened yesterday". Streaming answers "what is happening now": clicks, payments, sensors, ride locations. Even if you work mostly in batch, you will be asked to design for near-real-time.
+### 2.5 ✅ Tests
 
-**What to learn**
-- Topics, partitions, offsets, retention, replication
-- Producers, consumers, consumer groups, rebalancing, lag
-- Delivery semantics: at-most-once, at-least-once, exactly-once, and what each costs
-- Keys and ordering guarantees, partition count choices
-- Schema management and schema registry; why unversioned JSON bites you
-- Kafka Connect for sources and sinks, at concept level
-- Stream processing patterns: stateless vs stateful, windows, watermarks, late data
-- Micro-batch as a middle ground (Spark Structured Streaming writing small files)
+One test now saves a weekend later.
 
-| Source | Type | What it gives you |
-|---|---|---|
-| [Confluent Developer: Courses](https://developer.confluent.io/courses/) | course | The best free Kafka curriculum anywhere, from the company behind Kafka. Free account for progress tracking. |
-| [Apache Kafka 101](https://developer.confluent.io/courses/apache-kafka/events/) | course | The entry course: events, topics, partitions, producers, consumers. Start here. |
-| [Apache Kafka documentation](https://kafka.apache.org/documentation/) | reference | The official docs. Read "Design" once; it explains why Kafka is built the way it is. |
-| [Data Engineering Zoomcamp: Stream Processing (2026 archive)](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/07-streaming) | course | Free module: producers, consumers and a stream processing job, with homework. |
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [pytest: Get Started](https://docs.pytest.org/en/stable/getting-started.html) | Install, write, run. 20 minutes. |
+| 🎓 | [CS50P](https://cs50.harvard.edu/python/) | The testing week, with exercises. |
+| ⌨️ | [Exercism Python](https://exercism.org/tracks/python) | 140 exercises with free mentor feedback. |
 
-**Build.** A producer that emits 1000 fake order events per minute (keyed by customer), a consumer that writes them to Parquet in 1-minute micro-batches, and a second consumer in a different consumer group that computes a running total per customer. Then stop one consumer, restart it, and document what happened to offsets and duplicates.
+### 2.6 🐼 pandas
 
-**Done when.** You can explain consumer lag, what a rebalance does to your processing, and why "exactly once" usually means "at least once plus deduplication downstream".
+The table library you will use every day.
 
----
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html) | The cheat sheet to keep open. |
+| ⌨️ | [Kaggle: Pandas](https://www.kaggle.com/learn/pandas) | In-browser exercises. Free account. |
+| 📖 | [Python for Data Analysis](https://wesmckinney.com/book/) | By the author of pandas. Free online. Chapters 5 to 10. |
+| 🎓 | [Berkeley Data 100](https://ds100.org/) | Public notebooks on pandas, SQL and data quality. |
 
-## Stage 9: Warehouse, lakehouse and analytics engineering with dbt (4 weeks)
+### 2.7 🧊 Parquet and Polars
 
-**Why it matters.** This is where data becomes usable. Warehouses hold the modelled tables analysts and dashboards read, and dbt turned "write SQL in a folder" into a tested, documented, versioned process. dbt is the single most requested tool in data engineering job ads after SQL and Python.
+Faster files, faster tables.
 
-**What to learn**
-- Warehouse vs data lake vs lakehouse; what each one is actually good at
-- Columnar MPP basics: clustering, distribution, partitioning, why a full scan is expensive
-- BigQuery, Snowflake, Redshift, ClickHouse: same ideas, different knobs
-- Layering: staging, intermediate, marts; naming and ownership
-- dbt: models, `ref`, sources, seeds, snapshots, macros, packages, incremental models
-- dbt tests: `unique`, `not_null`, `accepted_values`, relationships, custom tests
-- Docs generation, exposures, and reading `dbt build` output like an adult
-- Cost control: bytes scanned, caching, partitioning, clustering
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Apache Parquet docs](https://parquet.apache.org/docs/) | What the format stores, and why it is small. |
+| 📖 | [Polars user guide](https://docs.pola.rs/) | The same table idea, much faster on big files. |
+| 📖 | [DuckDB docs](https://duckdb.org/docs/) | Query Parquet files with SQL. No server. |
 
-| Source | Type | What it gives you |
-|---|---|---|
-| [Data Engineering Zoomcamp: Warehouses and Lakehouses (2026 archive)](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/03-data-warehouse) | course | Free module on warehouse internals and BigQuery, with homework. |
-| [Try BigQuery using the sandbox](https://cloud.google.com/bigquery/docs/sandbox) | reference | How to query BigQuery for free with no billing account and no card. |
-| [Google Skills: Introduction to Data Engineering on Google Cloud](https://www.skills.google/course_templates/1157) | course | Free course content on how a data platform fits together on GCP. The hands-on labs are the only paid part; skip them and redo the work in the BigQuery sandbox. |
-| [Microsoft Learn: Implement a Lakehouse with Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/implement-lakehouse-microsoft-fabric/) | course | Free path on the lakehouse model with OneLake, notebooks and pipelines. Useful vocabulary even if you never touch Fabric. |
-| [dbt Learn](https://learn.getdbt.com/) | course | The official free course catalogue. Start with dbt Fundamentals. |
-| [dbt Fundamentals](https://learn.getdbt.com/courses/dbt-fundamentals) | course | The core course: models, tests, docs, sources, deployment. Free with an account. |
-| [dbt docs: Add data tests to your DAG](https://docs.getdbt.com/docs/build/tests) | reference | The tests you will actually write, with examples. |
-| [dbt docs: What is dbt?](https://docs.getdbt.com/docs/introduction) | reference | The layering and project structure explained by the vendor, in 10 minutes. |
-| [jaffle_shop (dbt-labs)](https://github.com/dbt-labs/jaffle_shop) | practice | The canonical example project. Clone it, run it, then rebuild it yourself from scratch. |
-| [Data Engineering Zoomcamp: Analytics Engineering (2026 archive)](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/04-analytics-engineering) | course | Free module that builds a dbt project over a warehouse end to end. |
-
-**Build.** A dbt project on BigQuery sandbox (or DuckDB locally if you want to stay offline) with: 3 staging models, 2 intermediate models, 3 mart models shaped as a star schema, 10 tests, generated docs, one incremental model, and a `README.md` with the lineage graph. Run `dbt build` from a clean state and screenshot the green result.
-
-**Done when.** You can explain why staging models exist, what an incremental model does on the second run, and how you would catch a broken upstream column before an analyst does.
+> **🔨 Build this:** a script that fetches JSON from a public API, keeps the columns you need, sends bad rows to a `rejects` file, writes Parquet, logs each step, and exits with an error when something fails. Add 5 tests.
+>
+> **✅ Done when:** someone else can clone it, run one command, and get the same output.
 
 ---
 
-## Stage 10: Containers, cloud and infrastructure as code (3 to 4 weeks)
+# 🗄️ Part 3: SQL
 
-**Why it matters.** Nobody hands you a server with Python installed. You ship containers, you provision cloud resources, and you repeat it without clicking. This stage is what makes your work deployable by someone other than you.
+The skill you will use every day, and the one every interview tests. **4 weeks.**
 
-**What to learn**
-- Docker: images, layers, volumes, networks, `docker compose`, multi-stage builds, small images
-- Running a local stack: Postgres, a pipeline container, an orchestrator
-- Cloud fundamentals: object storage, compute, IAM, managed databases, managed warehouses
-- The free tiers and how to not get billed: budgets, alerts, teardown
-- Terraform: providers, resources, variables, state, `plan` before `apply`, destroying
-- CI/CD: a GitHub Actions workflow that lints and tests on every push
-- Environment separation: dev vs prod config, secrets in CI, not in code
+`In this part:` [SELECT](#31--select-and-filtering) · [Sorting and NULLs](#32--sorting-and-nulls) · [Joins](#33--joins) · [Grouping](#34--grouping-and-totals) · [Subqueries and CTEs](#35--subqueries-and-ctes) · [Window functions](#36--window-functions) · [Duplicates](#37--removing-duplicates) · [Indexes](#38--indexes-and-slow-queries) · [Transactions](#39--transactions-and-upserts) · [Interview practice](#310--practice-for-interviews)
 
-| Source | Type | What it gives you |
-|---|---|---|
-| [Docker Curriculum](https://docker-curriculum.com/) | course | The fastest free path from "what is a container" to a compose stack. |
-| [Docker: Get started](https://docs.docker.com/get-started/) | course | Official hands-on intro, kept short. |
-| [Docker: Guides](https://docs.docker.com/guides/) | reference | Task-focused guides: compose, multi-stage builds, best practices. |
-| [Docker Tutorial for Beginners (full course)](https://www.youtube.com/watch?v=fqMOX6JJhGo) | video | A long free video course if you prefer watching someone build it. |
-| [HashiCorp: Terraform AWS tutorials](https://developer.hashicorp.com/terraform/tutorials/aws-get-started) | course | Official free track: install, build, change, destroy. No card needed to follow along. |
-| [Data Engineering Zoomcamp: Docker and Terraform (2026 archive)](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/01-docker-terraform) | course | Free module wiring Postgres, a pipeline and Terraform together. |
-| [Microsoft Learn: Training catalogue](https://learn.microsoft.com/en-us/training/) | course | Entirely free, no card, no paid tier. The most generous cloud learning platform. |
-| [DP-900: Explore core data concepts](https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-core-concepts/) | course | Free path on relational, non-relational and analytics data in the cloud. Good vocabulary builder. |
-| [Azure fundamentals learning path](https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/) | course | Free cloud concepts: compute, storage, networking, identity, cost. |
-| [AWS Skill Builder](https://explore.skillbuilder.aws/learn) | course | Free digital courses. Ignore the paid subscription content; the free catalogue is large. |
-| [AWS Cloud Practitioner Essentials](https://aws.amazon.com/training/digital/aws-cloud-practitioner-essentials/) | course | The free fundamentals course on AWS's own training site. |
+### 3.1 🔎 SELECT and filtering
 
-**Build.** Dockerise your stage 6 pipeline with a `Dockerfile` and a `docker-compose.yml` that also starts Postgres. Then write Terraform that creates one object-storage bucket and one small VM (destroy it the same day), and a GitHub Actions workflow that runs `pytest` and a SQL linter on every push. Put the architecture diagram in the repo.
+Reading rows, choosing columns, filtering with `WHERE`.
 
-**Done when.** A teammate can run `docker compose up` and get your pipeline, and you can explain what `terraform plan` would change and why state matters.
+| | Resource | How it teaches |
+|:--|:--|:--|
+| ⌨️ | [SQLBolt](https://sqlbolt.com/) | 18 interactive lessons. Start at lesson 1, type every query. |
+| 📖 | [SQL Tutorial (ThoughtSpot)](https://mode.com/sql-tutorial) | Written, analyst level, with a real dataset. |
+| ▶️ | [freeCodeCamp: SQL full course](https://www.youtube.com/watch?v=HXV3zeQKqGY) | 4 hours, from installation to joins. |
+| 🇪🇬 | [الزيرو: MySQL](https://elzero.org/courses/mysql/) | Arabic video. 51 lessons, queries from the start. |
+
+### 3.2 ↕️ Sorting and NULLs
+
+`ORDER BY`, `LIMIT`, and why `NULL` is not zero.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| ⌨️ | [SQLBolt](https://sqlbolt.com/) | Lessons on sorting and filtering, with instant feedback. |
+| ⌨️ | [SQLZoo](https://sqlzoo.net/) | Harder exercises than SQLBolt, same idea. |
+| 📖 | [PostgreSQL Tutorial](https://www.postgresqltutorial.com/) | Clear written lessons on `ORDER BY` and `NULL` handling. |
+
+### 3.3 🔗 Joins
+
+Putting two tables together on a shared column.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| ⌨️ | [SQLBolt](https://sqlbolt.com/) | The join lessons. You write every join yourself. |
+| 📖 | [SQL Tutorial (ThoughtSpot)](https://mode.com/sql-tutorial) | Joins chapter with pictures of each join type. |
+| 📖 | [Select Star SQL](https://selectstarsql.com/) | Interactive book. One real dataset, joins taught by need. |
+| 🇪🇬 | [Learn SQL in Arabic](https://www.youtube.com/playlist?list=PL85D9FC9DFD6B9484) | Arabic video. Joins explained on a university-style dataset. |
+
+### 3.4 📊 Grouping and totals
+
+`GROUP BY`, `COUNT`, `SUM`, `HAVING`.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| ⌨️ | [SQLBolt](https://sqlbolt.com/) | Aggregation lessons with exercises. |
+| 📖 | [SQL Tutorial (ThoughtSpot)](https://mode.com/sql-tutorial) | The aggregation chapter, with business examples. |
+| ⌨️ | [Kaggle: Intro to SQL](https://www.kaggle.com/learn/intro-to-sql) | BigQuery exercises in the browser. Free account. |
+| 🇪🇬 | [الزيرو: MySQL](https://elzero.org/courses/mysql/) | Arabic video. Grouping lessons with examples. |
+
+### 3.5 🪆 Subqueries and CTEs
+
+Breaking a big query into named steps.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [SQL Tutorial (ThoughtSpot)](https://mode.com/sql-tutorial) | Subqueries and `WITH` explained with the same dataset. |
+| ⌨️ | [SQLZoo](https://sqlzoo.net/) | Nested query exercises, harder than they look. |
+| ⌨️ | [Kaggle: Advanced SQL](https://www.kaggle.com/learn/advanced-sql) | Nested queries and joins in BigQuery. |
+
+### 3.6 🪟 Window functions
+
+Running totals, ranks, and "top one per group".
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Select Star SQL](https://selectstarsql.com/) | The window function chapter is the clearest free one. |
+| 📖 | [SQL Tutorial (ThoughtSpot)](https://mode.com/sql-tutorial) | Window chapter with visual explanations. |
+| ⌨️ | [Kaggle: Advanced SQL](https://www.kaggle.com/learn/advanced-sql) | Window function exercises with solutions. |
+| 🎓 | [CMU 15-445 lectures](https://www.youtube.com/playlist?list=PLSE8ODhjZXjYMAgsGH-GtY5rJYZ6zjsd5) | The deep end. How the database actually runs a window. |
+
+### 3.7 🧹 Removing duplicates
+
+Finding the one row you meant to keep.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [SQL Tutorial (ThoughtSpot)](https://mode.com/sql-tutorial) | Deduplication patterns with `ROW_NUMBER`. |
+| 🇪🇬 | [Learn SQL in Arabic](https://www.youtube.com/playlist?list=PL85D9FC9DFD6B9484) | Arabic video. Duplicate handling in practice. |
+| 📖 | [موسوعة حسوب](https://wiki.hsoub.com/) | Arabic reference. Look up `DISTINCT`, `GROUP BY`, keys. |
+
+### 3.8 ⚡ Indexes and slow queries
+
+Why the same query takes 2 seconds or 20 minutes.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Use The Index, Luke](https://use-the-index-luke.com/) | The best free explanation of indexes and query plans. |
+| 🎓 | [CMU 15-445/645](https://15445.courses.cs.cmu.edu/fall2026/) | The free database course. Indexes and query execution, with slides. |
+| 📖 | [PostgreSQL: The Tutorial](https://www.postgresql.org/docs/current/tutorial.html) | Official walkthrough. Read the performance parts. |
+
+### 3.9 🔐 Transactions and upserts
+
+Saving several changes as one, and inserting without duplicating.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [PostgreSQL: Transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html) | Official, short, with examples. |
+| 📖 | [PostgreSQL Tutorial](https://www.postgresqltutorial.com/) | The `INSERT ... ON CONFLICT` and transaction lessons. |
+| 🎓 | [CMU 15-445 lectures](https://www.youtube.com/playlist?list=PLSE8ODhjZXjYMAgsGH-GtY5rJYZ6zjsd5) | The deep end on isolation and concurrency. |
+
+### 3.10 🎯 Practice for interviews
+
+Timed queries, no autocomplete.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| ⌨️ | [DataLemur questions](https://datalemur.com/questions) | Real interview questions, free tier is generous. |
+| ⌨️ | [The SQL Murder Mystery](https://mystery.knightlab.com/) | A game you solve with SQL. Joins under pressure. |
+| 📖 | [DataLemur SQL Tutorial](https://datalemur.com/sql-tutorial) | Interview-oriented lessons when a question stumps you. |
+
+> **🔨 Build this:** load a public dataset into PostgreSQL (2 tables, 100k+ rows). Write 25 queries: 8 joins, 5 window functions, 3 CTEs, 3 dedup, 2 upserts. Then take one slow query, run `EXPLAIN ANALYZE`, add an index, and commit both plans.
+>
+> **✅ Done when:** you can read a query plan and point at the slow step, and write "top N per group" from memory.
 
 ---
 
-## Stage 11: Data quality, security and cost (2 to 3 weeks)
+# 🧱 Part 4: Data modeling
 
-**Why it matters.** Trust is the product. A pipeline that silently loads wrong data is worse than one that fails. This stage is also where interviews separate juniors from people who have run something in production.
+The line between moving files and engineering data. **2 to 3 weeks.**
 
-**What to learn**
-- Data contracts: what the producer promises, what the consumer checks
-- Quality dimensions: completeness, uniqueness, validity, freshness, volume, distribution drift
-- Where to check: at ingest, in transformation (dbt tests), and in monitoring
-- Freshness SLAs and alerting that does not cry wolf
-- Lineage and impact analysis: what breaks if this column changes
-- PII: classification, masking, tokenisation, retention, right-to-delete
-- Access control: least privilege, service accounts, secrets management
-- Cost: partitioning, pruning, clustering, storage tiers, killing idle clusters
-- Incident basics: detection, triage, communication, postmortem
+`In this part:` [Keys and relationships](#41--tables-keys-and-relationships) · [Normalisation](#42--normalisation) · [OLTP vs OLAP](#43--oltp-vs-olap) · [Facts and dimensions](#44--facts-and-dimensions) · [Changing dimensions](#45--slowly-changing-dimensions) · [Naming and docs](#46--naming-and-documentation)
 
-| Source | Type | What it gives you |
-|---|---|---|
-| [Great Expectations documentation](https://docs.greatexpectations.io/docs/) | course | The free, widely used data-quality framework. Work through the quickstart, then add 3 expectations to your pipeline. |
-| [dbt docs: Add data tests to your DAG](https://docs.getdbt.com/docs/build/tests) | reference | Tests as code, the pattern you will use most in practice. |
-| [Start Data Engineering](https://www.startdataengineering.com/) | reference | Practical free articles on data quality checks, incremental pipelines and operating data systems. |
-| [The System Design Primer](https://github.com/donnemartin/system-design-primer) | book | Free, and the best free vocabulary for reliability, scaling, caching and failure modes. Read the reliability and availability sections. |
+### 4.1 🧱 Tables, keys and relationships
 
-**Build.** Add a `quality/` folder to your main project: 10 checks (row counts vs yesterday, null rates, uniqueness, referential integrity, freshness), a results table, and one alert that fires when a check fails. Write a one-page `SECURITY.md`: what PII the pipeline touches, where it lives, who can read it, how long it is kept, and what it costs per month to run.
+Primary keys, foreign keys, one-to-many.
 
-**Done when.** You can answer "how would you know this pipeline broke before a stakeholder tells you?" without hesitating.
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [PostgreSQL Tutorial](https://www.postgresqltutorial.com/) | Written lessons on keys and constraints. |
+| 📖 | [The Analytics Setup Guidebook](https://www.holistics.io/books/setup-analytics/) | Free book. Starts from raw tables and builds up. |
+| 🇪🇬 | [الزيرو: MySQL](https://elzero.org/courses/mysql/) | Arabic video. Designing tables and relations. |
+
+### 4.2 🧮 Normalisation
+
+1NF to 3NF, and when to break the rules.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [The Analytics Setup Guidebook](https://www.holistics.io/books/setup-analytics/) | Explains normal forms with a running example. |
+| 📖 | [PostgreSQL Tutorial](https://www.postgresqltutorial.com/) | The normalisation lessons, step by step. |
+| 📖 | [موسوعة حسوب](https://wiki.hsoub.com/) | Arabic reference for the normal forms. |
+
+### 4.3 🏪 OLTP vs OLAP
+
+Why analytics wants a different shape than an app.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [The Analytics Setup Guidebook](https://www.holistics.io/books/setup-analytics/) | The clearest free explanation of the two worlds. |
+| 📖 | [Kimball: Dimensional Modeling Techniques](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/) | The original technique list, free. |
+| 📖 | [Start Data Engineering](https://www.startdataengineering.com/) | Practical articles on pipeline and model design. |
+
+### 4.4 ⭐ Facts and dimensions
+
+Star schemas, grain, measures.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Kimball: Dimensional Modeling Techniques](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/) | Fact tables and dimensions from the source. Read twice. |
+| 📖 | [The Analytics Setup Guidebook](https://www.holistics.io/books/setup-analytics/) | Builds a star schema end to end. |
+| 📖 | [dbt: What is dbt?](https://docs.getdbt.com/docs/introduction) | How staging and marts are layered in practice. |
+
+### 4.5 🕰️ Slowly changing dimensions
+
+Keeping history when a customer changes address.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Kimball: Dimensional Modeling Techniques](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/) | Type 1 and type 2 explained properly. |
+| 📖 | [The Analytics Setup Guidebook](https://www.holistics.io/books/setup-analytics/) | SCD with worked examples. |
+| 📖 | [dbt docs](https://docs.getdbt.com/docs/introduction) | How snapshots implement SCD2 in a real project. |
+
+### 4.6 🏷️ Naming and documentation
+
+So the next person, or you in six months, understands the table.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [dbt docs](https://docs.getdbt.com/docs/introduction) | Naming and layering conventions. |
+| 📖 | [Start Data Engineering](https://www.startdataengineering.com/) | Articles on documenting and operating pipelines. |
+| 📖 | [The Analytics Setup Guidebook](https://www.holistics.io/books/setup-analytics/) | A data dictionary chapter you can copy. |
+
+> **🔨 Build this:** model a domain you know (clinic visits, a shop). Draw the ER diagram. Write the normalised DDL in PostgreSQL. Build a star schema with 2 fact tables, 4 dimensions, and SCD type 2 on one dimension. Load data and answer 5 business questions with queries.
+>
+> **✅ Done when:** you can say the grain of every fact table in one sentence.
 
 ---
 
-## Stage 12: Capstone projects (4 to 6 weeks)
+# 🗃️ Part 5: Files and storage
 
-Do these in order. Each one should live in its own repo with a README that shows the architecture, how to run it, what you tested, and what you would do differently at 100x the data. These are what you talk about in interviews.
+Half of production problems are file problems. **1 to 2 weeks.**
 
-### Project 1: Batch ELT with an orchestrator
-Ingest a public dataset (NYC taxi trips, a public API, or your own domain), land it raw, clean it with Spark or DuckDB, model it in dbt, orchestrate with Airflow, and load a marts layer into Postgres or BigQuery.
-**Must include:** partitioned storage, an idempotent DAG, dbt tests, backfill instructions.
-**Stages used:** 2, 3, 5, 6, 7, 9.
+`In this part:` [CSV and JSON](#51--csv-and-json-files) · [Parquet](#52--parquet-and-columnar-storage) · [Partitions](#53--partitions-and-small-files) · [Bronze, silver, gold](#54--bronze-silver-gold) · [Table formats](#55--table-formats) · [DuckDB](#56--query-files-with-duckdb)
 
-### Project 2: Streaming pipeline with a speed and batch layer
-A producer emitting events, Kafka as the log, a stream consumer writing micro-batches, and the same data available in a batch table for reconciliation.
-**Must include:** consumer group demo, lag monitoring, duplicate handling, a note on what breaks at 10x throughput.
-**Stages used:** 5, 8, 9.
+### 5.1 📄 CSV and JSON files
 
-### Project 3: Warehouse design for a real business
-Model one domain properly: star schema, SCD type 2, 15+ tested dbt models, documented data dictionary, and 5 dashboards' worth of queries.
-**Must include:** the grain statement per fact table, a decision log of what you normalised and what you denormalised, and cost estimates.
-**Stages used:** 3, 4, 9.
+The formats you will meet on day one.
 
-### Project 4: Production hardening
-Take Project 1 and make it operable: containers, CI, Terraform for storage and compute, data quality checks, alerting, cost budget, a runbook, and a postmortem of one incident you caused on purpose.
-**Must include:** `docker compose up` works from a clean clone, CI green, a runbook someone else could follow at 2am.
-**Stages used:** 10, 11.
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Python `json` docs](https://docs.python.org/3/library/json.html) | Reading and writing JSON without surprises. |
+| 📖 | [Automate the Boring Stuff](https://automatetheboringstuff.com/) | The CSV and Excel chapters. |
+| 📖 | [DuckDB docs](https://duckdb.org/docs/) | Query CSV files directly with SQL and see the parsing rules. |
+
+### 5.2 🧊 Parquet and columnar storage
+
+Why the same data is 10x smaller and 100x faster.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Apache Parquet docs](https://parquet.apache.org/docs/) | What the format stores and why column pruning works. |
+| 📖 | [DuckDB docs](https://duckdb.org/docs/) | Run the same query on CSV and Parquet, compare the time. |
+| 🎓 | [Zoomcamp: Batch module](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/06-batch) | Free module that reads CSV and writes Parquet for real. |
+
+### 5.3 🗄️ Partitions and small files
+
+Why 500 tiny files ruin a job.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Spark: Quick Start](https://spark.apache.org/docs/latest/quick-start.html) | Shows writing partitioned datasets. |
+| 🎓 | [Zoomcamp: Batch module](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/06-batch) | Partitioning and file sizing, with homework. |
+| 📖 | [DuckDB docs](https://duckdb.org/docs/) | Measure the difference yourself on local files. |
+
+### 5.4 🥉 Bronze, silver, gold
+
+Raw, clean, and ready to serve.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 🎓 | [Zoomcamp: Batch module](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/06-batch) | Builds the zones in a real pipeline. |
+| 📖 | [The Analytics Setup Guidebook](https://www.holistics.io/books/setup-analytics/) | Explains the layering logic. |
+| 📖 | [Start Data Engineering](https://www.startdataengineering.com/) | Articles on organising a lake. |
+
+### 5.5 🧊 Table formats
+
+Delta Lake, Iceberg, and why they exist.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Apache Iceberg docs](https://iceberg.apache.org/docs/latest/) | Read the concepts pages, not the whole spec. |
+| 📖 | [Delta Lake docs](https://docs.delta.io/) | Compare its guarantees with Iceberg's. |
+| 📖 | [Spark: Quick Start](https://spark.apache.org/docs/latest/quick-start.html) | How tables sit on top of Parquet files. |
+
+### 5.6 🦆 Query files with DuckDB
+
+SQL on your laptop, no server.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [DuckDB docs](https://duckdb.org/docs/) | Install and query in five minutes. |
+| 📖 | [Apache Parquet docs](https://parquet.apache.org/docs/) | What you are actually reading under the hood. |
+| 📖 | [Polars user guide](https://docs.pola.rs/) | The same job without SQL, if you prefer DataFrames. |
+
+> **🔨 Build this:** take one 1M-row CSV. Write it as CSV, JSONL, Parquet, Parquet partitioned by month, and Parquet with a bad partition key. Time a filtered query on each with DuckDB. Then compact 500 tiny Parquet files into 5.
+>
+> **✅ Done when:** you can predict which layout is faster before running it.
 
 ---
 
-## Interview preparation
+# ⚡ Part 6: Spark
 
-Start this in the last month of stage 12, not before. Keep it to 30 to 45 minutes a day.
+When pandas stops working. **4 weeks.**
 
-| What | How | Free source |
-|---|---|---|
-| SQL under time pressure | 3 questions a day, timed, no autocomplete. Target 150 questions total. | [DataLemur SQL interview questions](https://datalemur.com/questions) |
-| Data engineering fundamentals | Write answers to the classics: batch vs streaming, star vs normalised, Parquet vs CSV, partitioning, idempotency, exactly-once, CDC, backfills, orchestration choices, data quality, warehouse vs lake. | [The Data Engineering Handbook](https://github.com/DataExpert-io/data-engineer-handbook) |
-| System design | Practice out loud: "design a pipeline that ingests X and serves Y". Draw the layers, then defend the choices. | [The System Design Primer](https://github.com/donnemartin/system-design-primer) |
-| Data science and analytics questions | For rounds that mix in analytics and statistics basics. | [Data science interviews (Grigorev)](https://github.com/alexeygrigorev/data-science-interviews) |
-| Behavioural | 6 STAR stories: a broken pipeline, a disagreement about a model, a deadline, a mistake you caught, a thing you automated, a thing you learned fast. | Write them yourself |
+`In this part:` [What Spark is](#61--what-spark-is) · [DataFrames](#62--dataframes) · [Shuffles](#63--partitions-and-shuffles) · [Joins](#64--joins-and-broadcast) · [The Spark UI](#65--the-spark-ui) · [Writing files](#66--writing-files) · [UDFs](#67--udfs-vs-built-in-functions)
+
+### 6.1 ⚙️ What Spark is
+
+Driver, executors, and why nothing happens until you ask for a result.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [PySpark: Getting Started](https://spark.apache.org/docs/latest/api/python/getting_started/index.html) | Official install and first steps. Use local mode. |
+| 📖 | [Spark: Quick Start](https://spark.apache.org/docs/latest/quick-start.html) | DataFrames and SQL in one page. |
+| ▶️ | [PySpark Tutorial](https://www.youtube.com/watch?v=_C8kWso4ne4) | A long hands-on walkthrough. Good for the first week. |
+
+### 6.2 🧰 DataFrames
+
+Select, filter, withColumn, groupBy.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [SparkByExamples](https://sparkbyexamples.com/) | Hundreds of worked snippets. Ugly site, excellent content. |
+| 🎓 | [Zoomcamp: Batch module](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/06-batch) | Free module with code and homework. |
+| 🇪🇬 | [Ahmed Sami: Spark](https://github.com/ahmedsami76/spark) | Arabic course notebooks and code, video by video. |
+
+### 6.3 🔀 Partitions and shuffles
+
+The one concept that explains slow jobs.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [SparkByExamples](https://sparkbyexamples.com/) | Articles on `repartition`, `coalesce` and shuffle tuning. |
+| ▶️ | [PySpark Tutorial](https://www.youtube.com/watch?v=_C8kWso4ne4) | Shows a shuffle happening and what it costs. |
+| 🎓 | [Zoomcamp: Batch module](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/06-batch) | Partitioning explained with real data. |
+
+### 6.4 🤝 Joins and broadcast
+
+Small table joined to a big one.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [SparkByExamples](https://sparkbyexamples.com/) | Join types and `broadcast()` with examples. |
+| 📖 | [Spark: Quick Start](https://spark.apache.org/docs/latest/quick-start.html) | Joins in the official docs. |
+| 🇪🇬 | [Ahmed Sami: Spark](https://github.com/ahmedsami76/spark) | Arabic notebooks for each lecture. |
+
+### 6.5 📈 The Spark UI
+
+Where the time actually went.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Spark: Web UI](https://spark.apache.org/docs/latest/web-ui.html) | Official guide to every tab. |
+| 🎓 | [Zoomcamp: Batch module](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/06-batch) | Walks through reading a real job. |
+| 📖 | [SparkByExamples](https://sparkbyexamples.com/) | Posts on debugging skew and spill. |
+
+### 6.6 💾 Writing files
+
+Partitioned Parquet, and how many files you just made.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Spark: Quick Start](https://spark.apache.org/docs/latest/quick-start.html) | Writing datasets and partitions. |
+| 📖 | [Apache Parquet docs](https://parquet.apache.org/docs/) | What the output actually is. |
+| 🎓 | [Zoomcamp: Batch module](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/06-batch) | Writing Parquet in a real pipeline. |
+
+### 6.7 🧩 UDFs vs built-in functions
+
+Why a Python function in Spark can be 100x slower.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [SparkByExamples](https://sparkbyexamples.com/) | UDF examples, plus the built-in alternative for each. |
+| 📖 | [PySpark: Getting Started](https://spark.apache.org/docs/latest/api/python/getting_started/index.html) | The function reference to prefer. |
+| ▶️ | [PySpark Tutorial](https://www.youtube.com/watch?v=_C8kWso4ne4) | Shows the performance gap. |
+
+> **🔨 Build this:** a job that reads two datasets, cleans and joins them, aggregates to a gold table, writes partitioned Parquet, and prints row counts per partition. Then read the Spark UI and write `NOTES.md`: where the shuffle was, how many tasks, what you changed.
+>
+> **✅ Done when:** you can point at the line that causes a shuffle, and prove one job got faster.
+
+---
+
+# 🔁 Part 7: Airflow
+
+Someone has to schedule it, retry it, and backfill it. **3 weeks.**
+
+`In this part:` [What a DAG is](#71--what-a-dag-is) · [Your first DAG](#72--your-first-dag) · [Scheduling](#73--scheduling-and-backfills) · [Idempotency](#74--idempotency) · [Retries and alerts](#75--retries-and-alerts) · [Testing](#76--testing-dags)
+
+### 7.1 🕸️ What a DAG is
+
+Tasks, dependencies, and a schedule.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Airflow: Core Concepts](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/) | The mental model. Read before you debug anything. |
+| ▶️ | [Data with Marc](https://www.youtube.com/c/MarcLamberti) | Airflow's best-known instructor, free tutorials. |
+| 🎓 | [Astronomer Academy](https://academy.astronomer.io/) | Free Airflow courses, including the fundamentals track. |
+
+### 7.2 🚀 Your first DAG
+
+Write it, run it, see it in the UI.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Airflow: Tutorial](https://airflow.apache.org/docs/apache-airflow/stable/tutorial/) | The official hands-on tutorial. Do it once, fully. |
+| 🎓 | [Zoomcamp: Orchestration](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/02-workflow-orchestration) | Free module that puts Airflow around a real pipeline. |
+| ▶️ | [Data with Marc](https://www.youtube.com/c/MarcLamberti) | Builds a DAG from an empty file. |
+
+### 7.3 📅 Scheduling and backfills
+
+Running yesterday, and the last 30 days.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Airflow: Core Concepts](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/) | Scheduling, catchup, data intervals. |
+| 🎓 | [Zoomcamp: Orchestration](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/02-workflow-orchestration) | A backfill exercise you actually run. |
+| 📖 | [Airflow: How-to Guides](https://airflow.apache.org/docs/apache-airflow/stable/howto/index.html) | Recipes for the exact thing you are stuck on. |
+
+### 7.4 🔁 Idempotency
+
+Running twice must not double the data.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Airflow: Core Concepts](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/) | Why re-runs are the normal case. |
+| 📖 | [Start Data Engineering](https://www.startdataengineering.com/) | Articles on idempotent and incremental loads. |
+| 🎓 | [Zoomcamp: Orchestration](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/02-workflow-orchestration) | Re-running dates without duplicating. |
+
+### 7.5 🚨 Retries and alerts
+
+What happens when task 3 fails at 2am.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Airflow: How-to Guides](https://airflow.apache.org/docs/apache-airflow/stable/howto/index.html) | Retries, timeouts, SLA and callbacks. |
+| 🎓 | [Astronomer Academy](https://academy.astronomer.io/) | Free course sections on operating DAGs. |
+| ▶️ | [Data with Marc](https://www.youtube.com/c/MarcLamberti) | Alerting and failure handling in practice. |
+
+### 7.6 🧪 Testing DAGs
+
+Catching a broken DAG before the scheduler does.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Airflow: Tutorial](https://airflow.apache.org/docs/apache-airflow/stable/tutorial/) | Includes a DAG test step. |
+| 📖 | [Airflow: How-to Guides](https://airflow.apache.org/docs/apache-airflow/stable/howto/index.html) | Testing and local development recipes. |
+| 🎓 | [Zoomcamp: Orchestration](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/02-workflow-orchestration) | Homework that forces you to run it. |
+
+> **🔨 Build this:** a DAG with 4 tasks that runs your Spark job end to end, plus a quality check that fails the run if the row count drops 20%. Make it idempotent, set 2 retries, and backfill one week.
+>
+> **✅ Done when:** you have re-run a failed date without duplicating data.
+
+---
+
+# 📨 Part 8: Kafka
+
+Batch answers yesterday. Streaming answers now. **3 weeks.**
+
+`In this part:` [Topics and partitions](#81--topics-and-partitions) · [Producers and consumers](#82--producers-and-consumers) · [Consumer groups](#83--consumer-groups-and-lag) · [Delivery guarantees](#84--delivery-guarantees) · [Streams](#85--windows-and-stream-processing)
+
+### 8.1 📨 Topics and partitions
+
+Offsets, ordering, retention.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 🎓 | [Apache Kafka 101](https://developer.confluent.io/courses/apache-kafka/events/) | The entry course, from the company behind Kafka. |
+| 📖 | [Apache Kafka docs](https://kafka.apache.org/documentation/) | Read the Design section once. |
+| 🎓 | [Zoomcamp: Streaming](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/07-streaming) | Free module with producers and consumers. |
+
+### 8.2 🔌 Producers and consumers
+
+Sending events and reading them back.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 🎓 | [Confluent Developer courses](https://developer.confluent.io/courses/) | Free curriculum, code included. |
+| 🎓 | [Zoomcamp: Streaming](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/07-streaming) | Homework with a real producer and consumer. |
+| 📖 | [Apache Kafka docs](https://kafka.apache.org/documentation/) | The official API guide. |
+
+### 8.3 👥 Consumer groups and lag
+
+Why adding a consumer did not help.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 🎓 | [Confluent Developer courses](https://developer.confluent.io/courses/) | Dedicated lesson on groups and rebalancing. |
+| 📖 | [Apache Kafka docs](https://kafka.apache.org/documentation/) | Consumer config, explained properly. |
+| 🎓 | [Apache Kafka 101](https://developer.confluent.io/courses/apache-kafka/events/) | Short videos, good diagrams. |
+
+### 8.4 🎯 Delivery guarantees
+
+At most once, at least once, exactly once.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Apache Kafka docs](https://kafka.apache.org/documentation/) | The delivery semantics section. |
+| 🎓 | [Confluent Developer courses](https://developer.confluent.io/courses/) | The course that explains what each costs. |
+| 🎓 | [Zoomcamp: Streaming](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/07-streaming) | See duplicates happen, then handle them. |
+
+### 8.5 🌊 Windows and stream processing
+
+Counting events in a moving window.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 🎓 | [Confluent Developer courses](https://developer.confluent.io/courses/) | Kafka Streams and Flink courses, free. |
+| 🎓 | [Zoomcamp: Streaming](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/07-streaming) | A stream processing job you build. |
+| 📖 | [Apache Kafka docs](https://kafka.apache.org/documentation/) | Streams API reference. |
+
+> **🔨 Build this:** a producer sending 1000 fake orders per minute, a consumer writing 1-minute Parquet batches, and a second consumer group keeping a running total per customer. Stop one consumer, restart it, document the offsets and duplicates.
+>
+> **✅ Done when:** you can explain consumer lag and why "exactly once" usually means deduplicate downstream.
+
+---
+
+# 🏢 Part 9: Warehouse and dbt
+
+Where data becomes usable. **4 weeks.**
+
+`In this part:` [Warehouse vs lake](#91--warehouse-vs-lake-vs-lakehouse) · [BigQuery](#92--bigquery-basics) · [dbt models](#93--dbt-models) · [dbt tests](#94--dbt-tests) · [Incremental models](#95--incremental-models) · [Staging and marts](#96--staging-and-marts) · [Cost](#97--cost-control)
+
+### 9.1 🏢 Warehouse vs lake vs lakehouse
+
+Three words people use loosely.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 🎓 | [Zoomcamp: Warehouses](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/03-data-warehouse) | Free module on warehouse internals. |
+| 🎓 | [Microsoft Learn: Lakehouse with Fabric](https://learn.microsoft.com/en-us/training/paths/implement-lakehouse-microsoft-fabric/) | Free path on the lakehouse model. |
+| 📖 | [The Analytics Setup Guidebook](https://www.holistics.io/books/setup-analytics/) | Where each one fits. |
+
+### 9.2 🔍 BigQuery basics
+
+Partitioning, clustering, bytes scanned.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [BigQuery sandbox](https://cloud.google.com/bigquery/docs/sandbox) | Free, no billing account, no card. |
+| 🎓 | [Zoomcamp: Warehouses](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/03-data-warehouse) | Hands-on with homework. |
+| 🎓 | [Google Skills: Intro to Data Engineering](https://www.skills.google/course_templates/1157) | Free course content. Skip the paid labs, redo the work in the sandbox. |
+
+### 9.3 🧱 dbt models
+
+One SQL file per table, with `ref`.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 🎓 | [dbt Fundamentals](https://learn.getdbt.com/courses/dbt-fundamentals) | The official course. Free with an account. |
+| 📖 | [dbt: What is dbt?](https://docs.getdbt.com/docs/introduction) | Ten minutes, the whole idea. |
+| ⌨️ | [jaffle_shop](https://github.com/dbt-labs/jaffle_shop) | Clone the example project, run it, then rebuild it yourself. |
+
+### 9.4 ✅ dbt tests
+
+Catching bad data before the dashboard does.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [dbt: Add data tests](https://docs.getdbt.com/docs/build/tests) | The four built-in tests, with examples. |
+| 🎓 | [dbt Learn](https://learn.getdbt.com/) | Free catalogue, including the testing course. |
+| 🎓 | [Zoomcamp: Analytics Engineering](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/04-analytics-engineering) | Tests in a real project. |
+
+### 9.5 ➕ Incremental models
+
+Only processing new rows.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [dbt: What is dbt?](https://docs.getdbt.com/docs/introduction) | Where incremental fits in a project. |
+| 🎓 | [dbt Fundamentals](https://learn.getdbt.com/courses/dbt-fundamentals) | The incremental lesson, with the config. |
+| 🎓 | [Zoomcamp: Analytics Engineering](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/04-analytics-engineering) | Builds one and runs it twice. |
+
+### 9.6 🗂️ Staging and marts
+
+The folder structure that keeps a project sane.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [dbt: What is dbt?](https://docs.getdbt.com/docs/introduction) | Staging, intermediate, marts. |
+| ⌨️ | [jaffle_shop](https://github.com/dbt-labs/jaffle_shop) | A small project laid out correctly. |
+| 🎓 | [Zoomcamp: Analytics Engineering](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/04-analytics-engineering) | Layering built step by step. |
+
+### 9.7 💸 Cost control
+
+Bytes scanned is money.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [BigQuery sandbox](https://cloud.google.com/bigquery/docs/sandbox) | Free limits and how they are counted. |
+| 🎓 | [Zoomcamp: Warehouses](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/03-data-warehouse) | Partitioning to cut cost. |
+| 📖 | [dbt: What is dbt?](https://docs.getdbt.com/docs/introduction) | Models and materialisations that avoid full scans. |
+
+> **🔨 Build this:** a dbt project with 3 staging models, 2 intermediate, 3 mart models shaped as a star schema, 10 tests, generated docs, and one incremental model. Run `dbt build` from clean and screenshot the green result.
+>
+> **✅ Done when:** you can explain what an incremental model does on its second run, and how you would catch a broken upstream column.
+
+---
+
+# 📦 Part 10: Docker, cloud and Terraform
+
+Nobody hands you a server with Python installed. **3 to 4 weeks.**
+
+`In this part:` [Containers](#101--what-a-container-is) · [Compose](#102--compose-more-than-one-container) · [Cloud basics](#103--cloud-basics) · [Terraform](#104--terraform-basics) · [CI](#105--ci-with-github-actions) · [Free tiers](#106--free-tiers-without-a-bill)
+
+### 10.1 📦 What a container is
+
+An image, a container, and why it runs anywhere.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Docker: What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) | The official five-minute explanation. |
+| 🎓 | [Docker Curriculum](https://docker-curriculum.com/) | Free course, from first pull to a compose stack. |
+| ▶️ | [Docker Tutorial for Beginners](https://www.youtube.com/watch?v=fqMOX6JJhGo) | Long free video course, builds as it explains. |
+| 🇪🇬 | [Docker: سلسلة تعلم](https://www.youtube.com/playlist?list=PLX1bW_GeBRhDkTf_jbdvBbkHs2LCWVeXZ) | Arabic video. From first image to multiple containers. |
+
+### 10.2 🧱 Compose: more than one container
+
+Your pipeline plus a database, started with one command.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Docker Compose](https://docs.docker.com/compose/) | Official docs. The quickstart is enough. |
+| 🎓 | [Docker Curriculum](https://docker-curriculum.com/) | The compose chapter, end to end. |
+| 🎓 | [Zoomcamp: Docker and Terraform](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/01-docker-terraform) | Postgres plus a pipeline in containers. |
+
+### 10.3 ☁️ Cloud basics
+
+Storage, compute, identity, and managed services.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 🎓 | [Microsoft Learn: DP-900 core data concepts](https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-core-data-concepts/) | Free path, no card, good vocabulary. |
+| 🎓 | [Azure fundamentals](https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/) | Free path on compute, storage, networking, cost. |
+| 🎓 | [AWS Cloud Practitioner Essentials](https://aws.amazon.com/training/digital/aws-cloud-practitioner-essentials/) | AWS's own free fundamentals course. |
+| 🎓 | [AWS Skill Builder](https://explore.skillbuilder.aws/learn) | Free digital catalogue. Ignore the paid subscription content. |
+
+### 10.4 🏗️ Terraform basics
+
+Resources as code, and `plan` before `apply`.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 🎓 | [Terraform: AWS tutorials](https://developer.hashicorp.com/terraform/tutorials/aws-get-started) | Official free track: install, build, change, destroy. |
+| 🎓 | [Zoomcamp: Docker and Terraform](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/01-docker-terraform) | Terraform wiring real resources. |
+| 📖 | [Google Skills: Intro to Data Engineering](https://www.skills.google/course_templates/1157) | How cloud pieces fit together before you automate them. |
+
+### 10.5 🔄 CI with GitHub Actions
+
+Tests that run on every push.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [GitHub Actions docs](https://docs.github.com/en/actions) | Start with "Understanding GitHub Actions". |
+| 🎓 | [GitHub Learn](https://learn.github.com/) | Short modules with a working workflow. |
+| 📖 | [pytest: Get Started](https://docs.pytest.org/en/stable/getting-started.html) | What the workflow will run. |
+
+### 10.6 🆓 Free tiers without a bill
+
+Learning without a surprise charge.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 🎓 | [Microsoft Learn](https://learn.microsoft.com/en-us/training/) | Entirely free, no card, no paid tier. |
+| 🎓 | [AWS Skill Builder](https://explore.skillbuilder.aws/learn) | Free courses, no card needed. |
+| 📖 | [BigQuery sandbox](https://cloud.google.com/bigquery/docs/sandbox) | Free BigQuery with no billing account. |
+
+> **🔨 Build this:** dockerise your pipeline with a `Dockerfile` and a `docker-compose.yml` that also starts Postgres. Write Terraform for one storage bucket and one small VM, then destroy it the same day. Add a GitHub Actions workflow that runs `pytest` on every push.
+>
+> **✅ Done when:** a teammate can run `docker compose up` and get your pipeline.
+
+---
+
+# 🛡️ Part 11: Quality, security and cost
+
+Trust is the product. **2 to 3 weeks.**
+
+`In this part:` [Quality checks](#111--quality-checks) · [Freshness and alerts](#112--freshness-and-alerts) · [PII and access](#113--pii-and-access) · [Cost](#114--cost) · [Incidents](#115--incidents)
+
+### 11.1 ✅ Quality checks
+
+Completeness, uniqueness, validity, volume.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Great Expectations docs](https://docs.greatexpectations.io/docs/) | The free framework. Do the quickstart, add 3 checks. |
+| 📖 | [dbt: Add data tests](https://docs.getdbt.com/docs/build/tests) | Tests as code, the pattern you will use most. |
+| 📖 | [Start Data Engineering](https://www.startdataengineering.com/) | Articles on checks that catch real failures. |
+
+### 11.2 ⏰ Freshness and alerts
+
+Knowing before a stakeholder does.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [Start Data Engineering](https://www.startdataengineering.com/) | Freshness checks and alert design. |
+| 📖 | [Airflow: How-to Guides](https://airflow.apache.org/docs/apache-airflow/stable/howto/index.html) | Callbacks and failure alerts. |
+| 📖 | [Great Expectations docs](https://docs.greatexpectations.io/docs/) | Turning a failed check into a notification. |
+
+### 11.3 🕵️ PII and access
+
+What you may store, and who may read it.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 🎓 | [Microsoft Learn: DP-900](https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-core-data-concepts/) | Governance and roles, in plain language. |
+| 📖 | [The System Design Primer](https://github.com/donnemartin/system-design-primer) | Security and least privilege vocabulary. |
+| 📖 | [Start Data Engineering](https://www.startdataengineering.com/) | Handling sensitive columns in a pipeline. |
+
+### 11.4 💸 Cost
+
+Partitioning, pruning, storage tiers.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [BigQuery sandbox](https://cloud.google.com/bigquery/docs/sandbox) | How usage is counted and capped. |
+| 🎓 | [Zoomcamp: Warehouses](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/03-data-warehouse) | Partitioning that cuts the bill. |
+| 📖 | [The System Design Primer](https://github.com/donnemartin/system-design-primer) | Caching and storage trade-offs. |
+
+### 11.5 🧯 Incidents
+
+Detect, triage, tell people, write it down.
+
+| | Resource | How it teaches |
+|:--|:--|:--|
+| 📖 | [The System Design Primer](https://github.com/donnemartin/system-design-primer) | Failure modes and reliability language. |
+| 📖 | [Start Data Engineering](https://www.startdataengineering.com/) | Operating pipelines, on-call basics. |
+| 📖 | [Airflow: How-to Guides](https://airflow.apache.org/docs/apache-airflow/stable/howto/index.html) | What to check when a DAG fails. |
+
+> **🔨 Build this:** a `quality/` folder with 10 checks, a results table, and one alert. Write a one-page `SECURITY.md`: what PII you touch, where it lives, who can read it, how long you keep it, what it costs per month.
+>
+> **✅ Done when:** you can answer "how would you know this broke before a stakeholder tells you?" without hesitating.
+
+---
+
+# 🏆 Part 12: Projects
+
+Four projects. Each in its own repo, with an architecture diagram and a README someone else can run.
+
+| # | Project | What it must include | Parts used |
+|:--|:--|:--|:--|
+| 1 | **Batch ELT** | Ingest a public dataset, land raw, clean with Spark or DuckDB, model with dbt, orchestrate with Airflow. Partitioned storage, idempotent DAG, dbt tests, backfill instructions. | 2, 3, 5, 6, 7, 9 |
+| 2 | **Streaming** | Producer to Kafka, stream consumer to micro-batches, same data in a batch table for reconciliation. Consumer group demo, lag monitoring, duplicate handling. | 5, 8, 9 |
+| 3 | **Warehouse design** | One business domain modelled properly: star schema, SCD2, 15+ tested dbt models, data dictionary, 5 dashboards' worth of queries. | 3, 4, 9 |
+| 4 | **Production hardening** | Take project 1 and make it operable: containers, CI, Terraform, quality checks, alerting, budget, runbook, one postmortem you caused on purpose. | 10, 11 |
+
+**Rule for all four:** the README answers three questions. What does it do? How do I run it? What would you change at 100x the data?
+
+---
+
+# 🎤 Interview practice
+
+Last month, 30 to 45 minutes a day.
+
+| What | How | Source |
+|:--|:--|:--|
+| SQL under time | 3 questions a day, timed, no autocomplete. 150 total. | [DataLemur](https://datalemur.com/questions) |
+| Fundamentals | Write answers: batch vs streaming, star vs normalised, Parquet vs CSV, partitioning, idempotency, exactly-once, CDC, backfills, data quality. | [The Data Engineering Handbook](https://github.com/DataExpert-io/data-engineer-handbook) |
+| System design | Say it out loud: "design a pipeline that ingests X and serves Y". Draw the layers, defend the choices. | [The System Design Primer](https://github.com/donnemartin/system-design-primer) |
+| Analytics rounds | Statistics and analytics basics for mixed interviews. | [Data science interviews](https://github.com/alexeygrigorev/data-science-interviews) |
+| Behavioural | 6 STAR stories: a broken pipeline, a disagreement, a deadline, a mistake you caught, a thing you automated, a thing you learned fast. | Write them yourself |
 
 **One rule:** every claim on your CV should have a project behind it that you can open on screen.
 
 ---
 
-## Arabic sources (مصادر عربية)
+# 🇪🇬 Arabic sources
 
-These are the Arabic materials worth your time. All free. Coverage is strongest for the fundamentals (command line, Git, Python, SQL) and thinner for Spark, Airflow and dbt, so pair the Arabic basics with the English stages above.
+Arabic coverage is strong on the basics and thin on Spark, Airflow and dbt. Use these for the foundations, then the English doors above for the rest.
 
 | Source | What it covers | Type |
-|---|---|---|
-| [أكاديمية الزيرو: Command Line](https://elzero.org/courses/command-line/) | 27 درس في سطر الأوامر، مع واجبات. أفضل بداية عربية للشيل. | course |
-| [أكاديمية الزيرو: Git & GitHub](https://elzero.org/courses/git-and-github/) | 20 درس، من أول commit لحد الفروع والـ Pull Requests. | course |
-| [أكاديمية الزيرو: Python](https://elzero.org/courses/python/) | 152 درس بايثون من الصفر، مع 150 واجب. | course |
-| [أكاديمية الزيرو: MySQL](https://elzero.org/courses/mysql/) | 51 درس في SQL على MySQL: استعلامات، joins، تصميم جداول. | course |
-| [Muhammed Essa: Data Engineering للمبتدئين](https://www.m3aarf.com/certificate/27218/Data-engineering-video) | كورس مجاني كامل: دور مهندس البيانات، ETL/ELT، SQL، Pandas، Airflow، Spark، Data Lake و Warehouse. | course |
-| [Muhammed Essa: Red Hat Linux 8 & 9](https://www.m3aarf.com/certificate/27287/Red-hat-enterprise-linux-video) | لينكس عملي بالعربي، من الأوامر لإدارة النظام. | course |
-| [Muhammed Essa: قناة اليوتيوب](https://www.youtube.com/c/MuhammedEssa/playlists) | قوائم تشغيل مجانية في لينكس، الشبكات، قواعد البيانات وهندسة البيانات. | video |
-| [Learn SQL In Arabic (Database 1)](https://www.youtube.com/playlist?list=PL85D9FC9DFD6B9484) | شرح SQL عملي بالعربي على مستوى مقرر جامعي. | video |
-| [منصة المدرسة: Git و GitHub](https://almdrasa.com/tracks/programming-foundations/courses/git-github/) | كورس مجاني بالعربي للـ Git، بمسار مرتب للمبتدئين. | course |
-| [Docker: سلسلة تعلم](https://www.youtube.com/playlist?list=PLX1bW_GeBRhDkTf_jbdvBbkHs2LCWVeXZ) | شرح Docker بالعربي من أول صورة لحد الحاويات المتعددة. | video |
-| [Hesham Asem](https://www.youtube.com/c/HeshamAsem) | قناة عربية قوية في علم البيانات والبايثون والمكتبات التحليلية. | video |
-| [Ahmed Sami: Spark tutorial](https://github.com/ahmedsami76/spark) | نوتبوكس وأكواد كورس Spark بالعربي على يوتيوب. | reference |
-| [موسوعة حسوب](https://wiki.hsoub.com/) | مرجع عربي مجاني للبرمجة وقواعد البيانات ولينكس. | reference |
-| [إدراك](https://www.edraak.org/) | منصة عربية مجانية بدورات في البيانات والبرمجة وإدارة المشاريع، بشهادات إتمام. | course |
+|:--|:--|:--|
+| [أكاديمية الزيرو: Command Line](https://elzero.org/courses/command-line/) | سطر الأوامر، 27 درس مع واجبات | 🎓 course |
+| [أكاديمية الزيرو: Git & GitHub](https://elzero.org/courses/git-and-github/) | Git من أول commit للفروع والـ Pull Requests | 🎓 course |
+| [أكاديمية الزيرو: Python](https://elzero.org/courses/python/) | بايثون من الصفر، 152 درس | 🎓 course |
+| [أكاديمية الزيرو: MySQL](https://elzero.org/courses/mysql/) | SQL و MySQL، 51 درس | 🎓 course |
+| [Muhammed Essa: Data Engineering](https://www.m3aarf.com/certificate/27218/Data-engineering-video) | هندسة البيانات: ETL، SQL، Pandas، Airflow، Spark | 🎓 course |
+| [Muhammed Essa: Red Hat Linux](https://www.m3aarf.com/certificate/27287/Red-hat-enterprise-linux-video) | لينكس عملي من الأوامر لإدارة النظام | 🎓 course |
+| [Muhammed Essa: قناة اليوتيوب](https://www.youtube.com/c/MuhammedEssa/playlists) | قوائم تشغيل في لينكس وقواعد البيانات وهندسة البيانات | ▶️ video |
+| [Learn SQL in Arabic](https://www.youtube.com/playlist?list=PL85D9FC9DFD6B9484) | SQL عملي على مستوى مقرر جامعي | ▶️ video |
+| [منصة المدرسة: Git و GitHub](https://almdrasa.com/tracks/programming-foundations/courses/git-github/) | كورس Git مجاني بمسار مرتب | 🎓 course |
+| [Docker: سلسلة تعلم](https://www.youtube.com/playlist?list=PLX1bW_GeBRhDkTf_jbdvBbkHs2LCWVeXZ) | Docker من أول صورة للحاويات المتعددة | ▶️ video |
+| [Hesham Asem](https://www.youtube.com/c/HeshamAsem) | علم البيانات والبايثون والمكتبات التحليلية | ▶️ video |
+| [Ahmed Sami: Spark](https://github.com/ahmedsami76/spark) | نوتبوكس كورس Spark بالعربي | 📖 notebooks |
+| [موسوعة حسوب](https://wiki.hsoub.com/) | مرجع عربي للبرمجة وقواعد البيانات ولينكس | 📖 reference |
+| [إدراك](https://www.edraak.org/) | دورات عربية مجانية في البيانات والبرمجة | 🎓 course |
 
 ---
 
-## Master lists worth bookmarking
+# 🧰 More free catalogues
 
-| Source | Why |
-|---|---|
-| [Data Engineering Zoomcamp](https://github.com/DataTalksClub/data-engineering-zoomcamp) | The best free end-to-end data engineering course. 12 weeks, real project, active community. |
-| [15 Free Data Engineering Courses (DataTalks.Club)](https://datatalks.club/blog/free-data-engineering-courses.html) | A maintained list of free courses, kept honest about what is actually free. |
-| [The Data Engineering Handbook](https://github.com/DataExpert-io/data-engineer-handbook) | Free handbook: what to learn, projects, interview questions, communities. |
-| [roadmap.sh: Data Engineer](https://roadmap.sh/data-engineer) | A visual map of the field. Use it to see what you have not touched yet. |
-| [Data Engineering Cookbook](https://github.com/andkret/Cookbook) | Free, opinionated overview of the whole landscape. |
-| [awesome-data-engineering](https://github.com/igorbarinov/awesome-data-engineering) | A large curated link list. Good for finding tools, not for learning order. |
-| [IBM SkillsBuild university catalog](https://skillsbuild.org/learning-catalog/university-catalog) | Free IBM courses and digital credentials for students, no cost and no card. Good for the data and AI fundamentals around the job. |
-| [Google Skills](https://www.skills.google/) | Google's free course catalogue. Courses are free to study; labs cost credits, so use one only when a course genuinely needs it. |
-| [MIT OpenCourseWare](https://ocw.mit.edu/search/?q=data) | Free MIT course materials. Search here when you want depth on one topic. |
-| [DataTalksClub on YouTube](https://www.youtube.com/@DataTalksClub) | Free workshops, including the Zoomcamp lectures. |
+| Source | Why it is useful |
+|:--|:--|
+| [Data Engineering Zoomcamp](https://github.com/DataTalksClub/data-engineering-zoomcamp) | The best free end-to-end course. 12 weeks, real project, active community. |
+| [15 Free Data Engineering Courses](https://datatalks.club/blog/free-data-engineering-courses.html) | A maintained list that is honest about what is actually free. |
+| [The Data Engineering Handbook](https://github.com/DataExpert-io/data-engineer-handbook) | Free handbook: what to learn, projects, interview questions. |
+| [roadmap.sh: Data Engineer](https://roadmap.sh/data-engineer) | Visual map of the field. Use it to spot what you have not touched. |
+| [Data Engineering Cookbook](https://github.com/andkret/Cookbook) | Free, opinionated overview of the landscape. |
+| [awesome-data-engineering](https://github.com/igorbarinov/awesome-data-engineering) | Big curated link list. Good for tools, not for order. |
+| [IBM SkillsBuild](https://skillsbuild.org/learning-catalog/university-catalog) | Free IBM courses and digital credentials for students. |
+| [Google Skills](https://www.skills.google/) | Google's free course catalogue. Labs cost credits, so skip them unless a course needs one. |
+| [MIT OpenCourseWare](https://ocw.mit.edu/search/?q=data) | Free MIT course materials when you want depth on one topic. |
+| [DataTalksClub on YouTube](https://www.youtube.com/@DataTalksClub) | Free workshops and the Zoomcamp lectures. |
 
 ---
 
-## How this list was checked
+# ✅ How this list was checked
 
-- Every link above was opened in **December 2026** and returned the expected course, book or playlist page.
-- Every entry is free to study. Where a site requires an account (Kaggle, dbt Learn, Astronomer Academy, Microsoft Learn, AWS Skill Builder, Confluent, m3aarf), the account is free and no payment details are needed. Paid tiers exist on some of these sites; nothing here points at them.
-- Playlists on YouTube can be reordered or made private by their owners. If one breaks, open an issue.
-- Nothing here needs a paid certificate. Certificates are optional everywhere, and none of the paths above depend on one.
-- Coursera and edX are not used here on purpose: free access there depends on audit availability, which differs per course and changes without notice. Everything above can be studied end to end without them.
+- Every link was opened in **December 2026** and returned the expected course, book, playlist or docs page.
+- Every entry is free to study. Where an account is needed (Kaggle, dbt Learn, Astronomer Academy, Microsoft Learn, AWS Skill Builder, Confluent, m3aarf), the account is free and asks for no payment details. Paid tiers exist on some of those sites, and nothing here points at them.
+- Coursera and edX are not used on purpose: free access there depends on audit availability, which differs per course and changes without notice.
+- YouTube playlists can be reordered or made private by their owners. If one breaks, open an issue.
+- No certificate here costs anything. None of the paths depend on one.
 
-## Contributing
+# 🤝 Contributing
 
-Found a dead link, or a free course that deserves a place here? Open an issue with the link and what it covers. Keep the rules: free, verified, and in the right stage.
+Found a dead link, or a free explanation that deserves a place? Open an issue with the link, the topic it belongs to, and how it teaches. Keep the rules: free, verified, one topic at a time.
